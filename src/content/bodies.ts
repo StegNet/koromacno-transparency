@@ -1,0 +1,134 @@
+export type BodyId = "fzoeu" | "mzozt" | "dirh";
+
+export type Status = "odgovoreno" | "djelomicno" | "ceka";
+
+export type TimelineEvent = {
+  date: string; // ISO yyyy-mm-dd
+  kind: "zahtjev" | "pozurnica" | "odgovor" | "dopuna";
+  label: string;
+  note?: string;
+};
+
+export type Body = {
+  id: BodyId;
+  name: string;
+  short: string;
+  status: Status;
+  statusText: string;
+  subject: string;
+  asked: string[];
+  outcome: string[];
+  missing: string[];
+  timeline: TimelineEvent[];
+  drive: string;
+};
+
+export const statusLabel: Record<Status, string> = {
+  odgovoreno: "Odgovoreno",
+  djelomicno: "Djelomično odgovoreno",
+  ceka: "Čeka se odgovor",
+};
+
+/**
+ * Legal deadline: 15 days from receipt of the request
+ * (čl. 20. st. 1. Zakona o pravu na pristup informacijama), extendable
+ * by 15 days with notice (čl. 22.).
+ */
+export const LEGAL_DEADLINE_DAYS = 15;
+
+export const bodies: Body[] = [
+  {
+    id: "fzoeu",
+    name: "Fond za zaštitu okoliša i energetsku učinkovitost",
+    short: "FZOEU",
+    status: "djelomicno",
+    statusText:
+      "Dokumenti dostavljeni nakon požurnice. Prateće listove za otpad Fond ne posjeduje.",
+    subject:
+      "Preuzimanje i oporaba otpada s lokacije bivšeg PPK Velebit u Gospiću u tvornici Holcim (Hrvatska) d.o.o. u Koromačnu.",
+    asked: [
+      "Dokumentacija o preuzimanju, prijevozu i oporabi otpada s lokacije PPK Velebit u Gospiću",
+      "Prateći listovi za otpad i drugi dokumenti o sljedivosti otpada",
+    ],
+    outcome: [
+      "Fond je 1. prosinca 2026. dostavio Odluku Vlade RH, odluku o produljenju roka, ugovor o usluzi nadzora, dva izvješća nadzora, ispitne izvještaje o uzorcima otpada iz 2024. i elaborate o procjeni opasnih svojstava otpada iz srpnja 2026.",
+      "Fond navodi da prateći listovi i drugi dokumenti o sljedivosti nisu dio njegovih poslovnih procesa, nego su u nadležnosti i vlasništvu društva Holcim (Hrvatska) d.o.o., pa ih ne može dostaviti.",
+    ],
+    missing: [
+      "Prateći listovi za otpad (prema Fondu, nalaze se kod Holcima)",
+    ],
+    timeline: [
+      { date: "2026-10-30", kind: "zahtjev", label: "Zahtjev poslan e-poštom", note: "Na opću adresu Fonda" },
+      { date: "2026-11-29", kind: "pozurnica", label: "Požurnica", note: "Do tada nije zaprimljen odgovor ni obavijest o produljenju roka" },
+      { date: "2026-12-01", kind: "odgovor", label: "Odgovor i dokumenti", note: "Službenik za informiranje" },
+    ],
+    drive: "https://drive.google.com/drive/folders/1FkUsnT6fCiJxrHtM3xQmbhPZ3yAIJ50y",
+  },
+  {
+    id: "mzozt",
+    name: "Ministarstvo zaštite okoliša i zelene tranzicije",
+    short: "MZOZT",
+    status: "djelomicno",
+    statusText:
+      "Dostavljen opsežan odgovor. Za dio zahtjeva zatražena je dopuna, na koju se čeka.",
+    subject:
+      "Okolišna dozvola, praćenje emisija i gospodarenje otpadom u tvornici cementa Holcim (Hrvatska) d.o.o. u Koromačnu.",
+    asked: [
+      "Okolišna dozvola i njezine izmjene",
+      "Izvješća o praćenju emisija",
+      "Mjerenja dioksina, furana i teških metala na ispustu cementne peći",
+      "Dokumentacija o pokusnom radu pretkalcinatora",
+      "Podaci o obradi otpada",
+      "Analize otpada s lokacije PPK Velebit u Gospiću",
+    ],
+    outcome: [
+      "Ministarstvo upućuje na javno objavljene okolišne dozvole i navodi da nakon 7. svibnja 2024. nije zaprimljen novi zahtjev za izmjenu okolišne dozvole za ovo postrojenje.",
+      "Dostavljeni su zapisnici dviju sjednica savjetodavnog stručnog povjerenstva iz 2022., podaci o obradi otpada iz sustava e-ONTO za 2023.–2025., obrasci Registra onečišćavanja okoliša za 2023.–2025. i obavijesti operatera iz 2026. (kvarovi mjernih uređaja, mjerenja žive, emisije TOC-a).",
+      "Za podatke o kontinuiranim mjerenjima Ministarstvo upućuje na javni informacijski sustav iszz.azo.hr.",
+    ],
+    missing: [
+      "Godišnja izvješća o kontinuiranom mjerenju emisija, izvještaji AST i QAL2 te izvještaji o povremenim mjerenjima za 2024. i 2025.",
+      "Izvješća o mjerenjima dioksina, furana i ostalih teških metala od 1. siječnja 2024.",
+      "Dokumentacija o pokusnom radu pretkalcinatora",
+      "Analize otpada iz Gospića",
+      "Rješenje za dio zahtjeva koji nije udovoljen",
+    ],
+    timeline: [
+      { date: "2026-10-30", kind: "zahtjev", label: "Zahtjev poslan e-poštom", note: "Na adresu za pristup informacijama" },
+      { date: "2026-12-01", kind: "odgovor", label: "Odgovor i dokumenti", note: "Zamjenik službenika za informiranje" },
+      { date: "2026-12-01", kind: "dopuna", label: "Zatražena dopuna odgovora", note: "Pet točaka koje nisu riješene" },
+    ],
+    drive: "https://drive.google.com/drive/folders/1jcrv_XEi6tpvjGNGlK6qmS695Di0mVa4",
+  },
+  {
+    id: "dirh",
+    name: "Državni inspektorat Republike Hrvatske",
+    short: "DIRH",
+    status: "ceka",
+    statusText: "Zahtjev je poslan. Odgovor još nije zaprimljen.",
+    // TODO: add the date the request was sent and its subject.
+    subject: "Predmet zahtjeva bit će dopunjen.",
+    asked: [],
+    outcome: ["Odgovor još nije zaprimljen."],
+    missing: [],
+    timeline: [],
+    drive: "https://drive.google.com/drive/folders/1fqfDTGWC_6f0jRMb6Eb3CA3uWJD_4_Uk",
+  },
+];
+
+export function getBody(id: string) {
+  return bodies.find((b) => b.id === id);
+}
+
+export function daysBetween(a: string, b: string) {
+  return Math.round(
+    (Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86_400_000,
+  );
+}
+
+export function responseDays(body: Body) {
+  const sent = body.timeline.find((e) => e.kind === "zahtjev");
+  const answered = body.timeline.find((e) => e.kind === "odgovor");
+  if (!sent || !answered) return null;
+  return daysBetween(sent.date, answered.date);
+}
