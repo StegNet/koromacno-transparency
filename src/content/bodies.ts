@@ -121,15 +121,22 @@ export const bodies: Body[] = [
       deadline: "2027-02-05",
       reason: "šutnje uprave, jer tijelo nije odgovorilo na zahtjev",
     },
-    // TODO: add the date the request was sent and its subject.
-    subject: "Predmet zahtjeva bit će dopunjen.",
-    asked: [],
+    subject:
+      "Inspekcijski nadzori nad tvornicom cementa Holcim (Hrvatska) d.o.o. u Koromačnu, Općina Raša.",
+    asked: [
+      "Zapisnici o inspekcijskim nadzorima zaštite okoliša, zraka i gospodarenja otpadom od 1. siječnja 2024., uključujući nadzor proveden 20. i 21. listopada 2026.",
+      "Rješenja, upozorenja, naredbe i drugi akti doneseni u tim nadzorima, akti o pokretanju prekršajnih postupaka te drugostupanjske odluke o žalbama",
+      "Obavijesti operatera od 1. siječnja 2025. o prekoračenjima graničnih vrijednosti emisija, kvarovima mjernih uređaja i prekidima prijenosa podataka, osobito za amonijak (NH3) i 7. listopada 2026.",
+      "Obavijesti o utvrđenom stanju i poduzetim mjerama upućene podnositeljima predstavki od 1. siječnja 2025., uz anonimizaciju njihovih osobnih podataka",
+    ],
     outcome: [
-      "Državni inspektorat nije odgovorio na zahtjev niti je obavijestio o produljenju roka.",
+      "Državni inspektorat nije odgovorio na zahtjev niti je obavijestio o produljenju roka. Rok za odluku istekao je 16. studenoga 2026. Ni na požurnicu poslanu 29. studenoga nije stigao odgovor.",
       "Zbog nepostupanja po zahtjevu (tzv. šutnja uprave) 7. prosinca 2026. podnesena je žalba Povjereniku za informiranje. Prema čl. 25. st. 3. Zakona o pravu na pristup informacijama Povjerenik mora donijeti i dostaviti rješenje najkasnije 60 dana od predaje uredne žalbe, dakle do oko 5. veljače 2027.",
     ],
     missing: [],
     timeline: [
+      { date: "2026-10-30", kind: "zahtjev", label: "Zahtjev poslan e-poštom", note: "Na adresu za pristup informacijama, elektronički potpisan" },
+      { date: "2026-11-29", kind: "pozurnica", label: "Požurnica", note: "Rok za odluku istekao je 16. studenoga; zatražena odluka u roku od tri radna dana" },
       {
         date: "2026-12-07",
         kind: "zalba",

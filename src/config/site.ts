@@ -7,24 +7,25 @@ export const site = {
   shortName: "Koromačno dokumenti",
   description:
     "Zahtjevi za pristup informacijama o tvornici cementa u Koromačnu i otpadu iz Gospića: što su institucije odgovorile i koje su dokumente dostavile.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://koromacno.stegnet.com").replace(/\/$/, ""),
   locale: "hr_HR",
   /** Date of the last content update, shown in the footer and legal pages. */
   updated: "2026-12-17",
 
   /**
-   * The publisher is the data controller under the GDPR and the person or
-   * organisation responsible for the content.
-   * TODO: fill in before launch.
+   * The publisher is the data controller under the GDPR and the
+   * organisation responsible for the content. Only the town is shown, not
+   * the street address.
    */
   publisher: {
-    name: process.env.NEXT_PUBLIC_PUBLISHER_NAME ?? "[ime i prezime ili naziv nakladnika]",
-    address: process.env.NEXT_PUBLIC_PUBLISHER_ADDRESS ?? "[mjesto]",
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "[adresa e-pošte za kontakt]",
+    name: process.env.NEXT_PUBLIC_PUBLISHER_NAME ?? "Udruga za digitalne tehnologije StegNet",
+    oib: process.env.NEXT_PUBLIC_PUBLISHER_OIB ?? "58269598155",
+    address: process.env.NEXT_PUBLIC_PUBLISHER_ADDRESS ?? "Labin",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "data-protection@stegnet.com",
   },
 
-  /** TODO: name the host once chosen (e.g. Vercel Inc., Hetzner Online GmbH). */
-  hosting: process.env.NEXT_PUBLIC_HOSTING_PROVIDER ?? "[pružatelj usluge smještaja]",
+  /** The site is self-hosted in Docker on a virtual server rented from this provider. */
+  hosting: process.env.NEXT_PUBLIC_HOSTING_PROVIDER ?? "Hetzner Online GmbH, Njemačka",
 
   drive: "https://drive.google.com/drive/folders/1fqfDTGWC_6f0jRMb6Eb3CA3uWJD_4_Uk",
 } as const;

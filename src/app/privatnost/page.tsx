@@ -35,21 +35,24 @@ export default function PrivacyPage() {
 
       <h2>1. Voditelj obrade</h2>
       <p>
-        {p.name}, {p.address}. Kontakt za sva pitanja o zaštiti podataka:{" "}
+        {p.name}, OIB {p.oib}, {p.address}. Kontakt za sva pitanja o zaštiti podataka:{" "}
         {p.email}.
       </p>
 
       <h2>2. Podaci posjetitelja stranice</h2>
       <h3>2.1. Tehnički zapisi poslužitelja</h3>
       <p>
-        Kada otvorite stranicu, poslužitelj pružatelja usluge smještaja (
-        {site.hosting}) automatski bilježi tehničke podatke: IP adresu,
-        vrijeme pristupa, zatraženu adresu, preglednik i operativni sustav.
-        To je nužno da bi se stranica prikazala i zaštitila od zlouporabe.
+        Stranicu poslužujemo sami, na virtualnom poslužitelju koji udruga
+        unajmljuje od pružatelja {site.hosting}; podaci ostaju u Europskoj
+        uniji. Kada otvorite stranicu, poslužitelj automatski bilježi tehničke
+        podatke: IP adresu, vrijeme pristupa, zatraženu adresu, preglednik i
+        operativni sustav. To je nužno da bi se stranica prikazala i
+        zaštitila od zlouporabe. Pružatelj poslužitelja djeluje kao izvršitelj
+        obrade na temelju ugovora o obradi podataka.
       </p>
       <ul>
         <li><strong>Pravna osnova:</strong> legitimni interes za sigurnim i ispravnim radom stranice (čl. 6. st. 1. t. (f) GDPR-a).</li>
-        <li><strong>Rok čuvanja:</strong> prema pravilima pružatelja usluge smještaja, u pravilu najviše 30 dana.</li>
+        <li><strong>Rok čuvanja:</strong> najviše 30 dana, nakon čega se zapisi brišu.</li>
       </ul>
 
       <h3>2.2. Otkrivanje tehničkih grešaka (Sentry)</h3>

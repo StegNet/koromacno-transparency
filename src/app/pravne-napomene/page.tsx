@@ -18,9 +18,11 @@ export default function LegalNoticePage() {
       icon={pageIcon["/pravne-napomene"]} title="Pravne napomene i impresum">
       <h2>Impresum</h2>
       <p>
-        <strong>Nakladnik i odgovorna osoba:</strong> {p.name}
+        <strong>Nakladnik:</strong> {p.name}
         <br />
-        <strong>Mjesto:</strong> {p.address}
+        <strong>OIB:</strong> {p.oib}
+        <br />
+        <strong>Sjedište:</strong> {p.address}
         <br />
         <strong>Kontakt:</strong> {p.email}
       </p>

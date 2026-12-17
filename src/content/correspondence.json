@@ -323,5 +323,144 @@
     }
    ]
   }
+ ],
+ "dirh": [
+  {
+   "date": "2026-10-30",
+   "direction": "out",
+   "from": "Podnositelj zahtjeva",
+   "to": "Državni inspektorat Republike Hrvatske (zppi@dirh.hr)",
+   "subject": "Zahtjev za pristup informacijama – inspekcijski nadzori, Holcim Koromačno",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Poštovani,"
+    },
+    {
+     "t": "p",
+     "x": "u privitku dostavljam zahtjev za pristup informacijama prema Zakonu o pravu na pristup informacijama, koji se odnosi na inspekcijske nadzore nad tvornicom cementa Holcim (Hrvatska) d.o.o. u Koromačnu. Zahtjev je potpisan elektroničkim potpisom."
+    },
+    {
+     "t": "p",
+     "x": "Molim da mi potvrdite primitak zahtjeva."
+    },
+    {
+     "t": "p",
+     "x": "S poštovanjem,"
+    }
+   ],
+   "attachments": "Privitak: zahtjev u PDF-u s elektroničkim potpisom (dvije stranice). Sadržaj zahtjeva sažet je u odjeljku „Što smo pitali”; sam dokument ne objavljujemo jer sadrži osobne podatke podnositelja."
+  },
+  {
+   "date": "2026-11-29",
+   "direction": "out",
+   "from": "Podnositelj zahtjeva",
+   "to": "Državni inspektorat Republike Hrvatske (zppi@dirh.hr)",
+   "subject": "Požurnica – Zahtjev za pristup informacijama – inspekcijski nadzori, Holcim Koromačno",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Poštovani,"
+    },
+    {
+     "t": "p",
+     "x": "obraćam Vam se vezano uz svoj zahtjev za pristup informacijama, podnesen [datum] elektroničkom poštom na adresu zppi@dirh.hr, koji se odnosi na inspekcijske nadzore nad tvornicom cementa Holcim (Hrvatska) d.o.o. u Koromačnu."
+    },
+    {
+     "t": "p",
+     "x": "Prema članku 20. stavku 1. Zakona o pravu na pristup informacijama, rok za odlučivanje o zahtjevu iznosi 15 dana. Do danas nisam zaprimio tražene informacije ni rješenje, kao ni obavijest o produljenju roka prema članku 22. istog Zakona. Molim Vas da mi javite u kojoj je fazi moj zahtjev i pod kojim je brojem (KLASA, URBROJ) zaprimljen."
+    },
+    {
+     "t": "p",
+     "x": "Molim Vas da o zahtjevu odlučite i dostavite mi tražene informacije, odnosno rješenje, u najkraćem mogućem roku. Ako ih ne zaprimim u roku od tri radna dana, podnijet ću žalbu Povjereniku za informiranje zbog nepostupanja po zahtjevu, sukladno članku 25. stavku 2. Zakona o pravu na pristup informacijama."
+    },
+    {
+     "t": "p",
+     "x": "Tražene informacije i rješenje molim Vas da dostavite elektroničkim putem na ovu adresu, a pisani primjerak poštom na adresu [[privatno]], kako je navedeno u zahtjevu."
+    },
+    {
+     "t": "p",
+     "x": "Zahtjev se nalazi u privitku izvorne poruke u nastavku."
+    },
+    {
+     "t": "p",
+     "x": "S poštovanjem,"
+    },
+    {
+     "t": "p",
+     "x": "Tri minute kasnije poslana je ispravka: „ispravljam propust u svojoj prethodnoj poruci: zahtjev za pristup informacijama na koji se požurnica odnosi podnio sam 30.10.2026 elektroničkom poštom na adresu zppi@dirh.hr. Ostali navodi iz prethodne poruke ostaju nepromijenjeni.”"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "direction": "out",
+   "from": "Podnositelj zahtjeva",
+   "to": "Povjerenik za informiranje (ppi@pristupinfo.hr), u kopiji Državni inspektorat Republike Hrvatske (zppi@dirh.hr)",
+   "subject": "Žalba zbog nepostupanja po zahtjevu za pristup informacijama – Državni inspektorat",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Poštovani,"
+    },
+    {
+     "t": "p",
+     "x": "na temelju članka 25. Zakona o pravu na pristup informacijama (NN 25/13, 85/15, 69/22; dalje: ZPPI) podnosim žalbu zbog nepostupanja Državnog inspektorata Republike Hrvatske po mom zahtjevu za pristup informacijama."
+    },
+    {
+     "t": "p",
+     "x": "Podnositelj žalbe: [[privatno]]"
+    },
+    {
+     "t": "p",
+     "x": "Tijelo javne vlasti: Državni inspektorat Republike Hrvatske, Šubićeva 29, 10000 Zagreb"
+    },
+    {
+     "t": "p",
+     "x": "Obrazloženje:"
+    },
+    {
+     "t": "p",
+     "x": "Dana 30. listopada 2026. elektroničkom poštom na adresu zppi@dirh.hr podnio sam Državnom inspektoratu zahtjev za pristup informacijama o inspekcijskim nadzorima nad tvornicom cementa Holcim (Hrvatska) d.o.o. u Koromačnu, Općina Raša. Zahtjev je potpisan elektroničkim potpisom."
+    },
+    {
+     "t": "p",
+     "x": "Rok za odlučivanje iz članka 20. stavka 1. ZPPI-ja istekao je 16. studenoga 2026. Do tog dana nisam zaprimio tražene informacije, rješenje ni obavijest o produljenju roka iz članka 22. ZPPI-ja."
+    },
+    {
+     "t": "p",
+     "x": "Dana 29. studenoga 2026. uputio sam Državnom inspektoratu požurnicu elektroničkom poštom, u kojoj sam zatražio da odluči o zahtjevu u roku od tri radna dana. Ni na požurnicu do danas nisam dobio odgovor."
+    },
+    {
+     "t": "p",
+     "x": "Predlažem da Povjerenik za informiranje usvoji žalbu i naloži Državnom inspektoratu da u roku koji odredi odluči o mom zahtjevu i omogući mi pristup traženim informacijama."
+    },
+    {
+     "t": "p",
+     "x": "Napominjem da se tražene informacije odnose na emisije u okoliš te da se pristup njima ne može uskratiti pozivanjem na poslovnu tajnu (čl. 158. Zakona o zaštiti okoliša, čl. 4. st. 2. Direktive 2003/4/EZ)."
+    },
+    {
+     "t": "p",
+     "x": "U privitku dostavljam dokumente, označene sljedećim redoslijedom:"
+    },
+    {
+     "t": "ol",
+     "x": "Zahtjev za pristup informacijama od 30. listopada 2026., s elektroničkim potpisom"
+    },
+    {
+     "t": "ol",
+     "x": "Požurnica od 29. studenoga 2026., ispis poslane e-poruke"
+    },
+    {
+     "t": "p",
+     "x": "Ova je žalba u kopiji upućena i Državnom inspektoratu."
+    },
+    {
+     "t": "p",
+     "x": "S poštovanjem,"
+    }
+   ],
+   "attachments": "Privitci: zahtjev od 30. 10. 2026. i ispis požurnice od 29. 11. 2026. Ne objavljujemo ih jer sadrže osobne podatke podnositelja; njihov je sadržaj prikazan na ovoj stranici."
+  }
  ]
 }
