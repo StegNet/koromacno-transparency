@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Correspondence } from "@/components/correspondence";
 import { DocumentRow } from "@/components/document-row";
 import { Container } from "@/components/page-header";
 import { RequestTimeline } from "@/components/request-timeline";
 import { StatusBadge } from "@/components/status-badge";
 import { bodies, getBody, LEGAL_DEADLINE_DAYS, responseDays } from "@/content/bodies";
+import { mailsForBody } from "@/content/correspondence";
 import { docsForBody } from "@/content/documents";
 import { site } from "@/config/site";
 import { daysLabel } from "@/lib/format";
@@ -30,6 +32,7 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
   if (!body) notFound();
   const docs = docsForBody(body.id);
   const days = responseDays(body);
+  const mails = mailsForBody(body.id);
 
   return (
     <Container className="pt-8 sm:pt-12">
@@ -94,6 +97,20 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
               <li key={m}>{m}</li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {mails.length > 0 && (
+        <section aria-labelledby="prepiska" className="mt-14">
+          <h2 id="prepiska" className="text-2xl font-semibold text-ink">
+            Prepiska
+          </h2>
+          <p className="mt-2 mb-4 max-w-[68ch] text-[0.95rem] text-ink-soft">
+            Tekst poruka razmijenjenih s tijelom, onako kako su poslane. Izostavili smo privatne
+            kontakt-podatke podnositelja, potpise s kontaktima i standardne izjave o povjerljivosti
+            na dnu poruka. Službeni kontakti tijela ostavljeni su.
+          </p>
+          <Correspondence mails={mails} />
         </section>
       )}
 

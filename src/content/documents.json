@@ -57,7 +57,7 @@
   ],
   "file": "/dokumenti/fzoeu/03-ugovor-gospic-big-bag-usluga-nadzora.pdf",
   "format": "pdf",
-  "bytes": 782009,
+  "bytes": 809605,
   "redactions": 2,
   "received": "2026-12-01"
  },
@@ -78,8 +78,8 @@
   ],
   "file": "/dokumenti/fzoeu/izvjesce-1-ps-nadzor.pdf",
   "format": "pdf",
-  "bytes": 720089,
-  "redactions": 1,
+  "bytes": 649185,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -99,8 +99,8 @@
   ],
   "file": "/dokumenti/fzoeu/izvjesce-2-ps-nadzor.pdf",
   "format": "pdf",
-  "bytes": 775704,
-  "redactions": 3,
+  "bytes": 597077,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -120,8 +120,8 @@
   ],
   "file": "/dokumenti/fzoeu/izvjestaji-dirh.pdf",
   "format": "pdf",
-  "bytes": 4633736,
-  "redactions": 8,
+  "bytes": 2084587,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -480,6 +480,27 @@
   "format": "pdf",
   "bytes": 968045,
   "redactions": 4,
+  "received": "2026-12-01"
+ },
+ {
+  "slug": "izvjestaji-sample",
+  "body": "fzoeu",
+  "title": "Elaborati Sample Control d.o.o. o procjeni opasnih svojstava otpada s lokacije PPK Velebit u Gospiću (srpanj 2026.)",
+  "docDate": "2026-07-17",
+  "author": "Sample Control d.o.o. (naručitelj: FZOEU)",
+  "category": "izvješće",
+  "pages": 153,
+  "summary": "Tri elaborata laboratorija Sample Control d.o.o., izrađena po narudžbi Fonda za zaštitu okoliša i energetsku učinkovitost, o procjeni opasnih svojstava HP1–HP15 za otpad u velikim vrećama (BIG-BAG) zatečen na lokaciji Novoselo Bilajsko 50 u Gospiću: E-20-07-26/01 (ključni broj 07 02 13, otpadna plastika), E-20-07-26/02 (19 12 04, plastika i guma) i E-20-07-26/03 (19 12 12, ostali otpad od mehaničke obrade otpada). Uzorci su uzeti 2. srpnja 2026., a ispitivanja dovršena 17. srpnja 2026. Za svaki ključni broj elaborat prolazi kroz svih 15 opasnih svojstava s dijagramima odlučivanja i zaključuje da otpad ne posjeduje opasna svojstva HP1–HP15 te se ne klasificira kao opasni otpad. U elaboratima se navodi da proces nastanka otpada nije poznat jer je otpad zatečen na lokaciji. Prilozi sadrže zbirne tablice rezultata, analitička izvješća laboratorija i fotografije uzoraka.",
+  "keyFacts": [
+   "Uzorkovanje 02.07.2026., ispitivanje dovršeno 17.07.2026.",
+   "Ključni brojevi: 07 02 13, 19 12 04 i 19 12 12",
+   "Zaključak za sva tri: otpad nema opasna svojstva HP1–HP15, nije opasni otpad",
+   "Proces nastanka otpada nije poznat – otpad je zatečen na lokaciji"
+  ],
+  "file": "/dokumenti/fzoeu/izvjestaji-sample.pdf",
+  "format": "pdf",
+  "bytes": 5588042,
+  "redactions": 0,
   "received": "2026-12-01"
  }
 ]

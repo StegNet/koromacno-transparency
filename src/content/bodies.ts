@@ -51,12 +51,11 @@ export const bodies: Body[] = [
       "Prateći listovi za otpad i drugi dokumenti o sljedivosti otpada",
     ],
     outcome: [
-      "Fond je 1. prosinca 2026. dostavio Odluku Vlade RH, odluku o produljenju roka, ugovor o usluzi nadzora, dva izvješća nadzora i ispitne izvještaje o uzorcima otpada iz 2024.",
+      "Fond je 1. prosinca 2026. dostavio Odluku Vlade RH, odluku o produljenju roka, ugovor o usluzi nadzora, dva izvješća nadzora, ispitne izvještaje o uzorcima otpada iz 2024. i elaborate o procjeni opasnih svojstava otpada iz srpnja 2026.",
       "Fond navodi da prateći listovi i drugi dokumenti o sljedivosti nisu dio njegovih poslovnih procesa, nego su u nadležnosti i vlasništvu društva Holcim (Hrvatska) d.o.o., pa ih ne može dostaviti.",
     ],
     missing: [
       "Prateći listovi za otpad (prema Fondu, nalaze se kod Holcima)",
-      "Jedan privitak („Izvještaji Sample”, oko 12 MB) još nije objavljen jer ga zbog veličine nismo uspjeli preuzeti. Objavit ćemo ga naknadno.",
     ],
     timeline: [
       { date: "2026-10-30", kind: "zahtjev", label: "Zahtjev poslan e-poštom", note: "Na opću adresu Fonda" },
