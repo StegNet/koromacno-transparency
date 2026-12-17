@@ -15,6 +15,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Self-contained server in .next/standalone for the Docker image.
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -42,4 +44,8 @@ export default withSentryConfig(nextConfig, {
 
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
+
+  // Set by the Dockerfile (koromacno@<version>); the deploy is recorded with
+  // the same name in .github/workflows/publish-image.yml.
+  release: { name: process.env.SENTRY_RELEASE },
 });

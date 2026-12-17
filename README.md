@@ -30,6 +30,48 @@ bun run build && bun run start
    (and `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` for readable stack
    traces). Without a DSN Sentry stays off. Prefer Sentry's EU data region.
 
+## Deploy (Docker Swarm)
+
+Same setup as StegNet/frontpage: a Docker image on GHCR, a Swarm stack behind
+Traefik, deploys driven by git tags.
+
+- `Dockerfile`: Bun installs, `next build` (standalone), Node runs `server.js`
+  on port 3000 as the unprivileged `node` user, with a health check.
+- `docker-compose.prod.yml`: Swarm stack (`deploy:` section, Traefik labels for
+  `koromacno.stegnet.com`, zero-downtime `start-first` updates with rollback,
+  read-only filesystem).
+- `docker-compose.yml`: run the production image locally (`docker compose up --build`).
+- `.github/workflows/ci.yml`: lint, typecheck and build on every push and PR,
+  plus a test image build.
+- `.github/workflows/publish-image.yml`: on a `vX.Y.Z` tag, builds and pushes
+  `ghcr.io/stegnet/koromacno-transparency:X.Y.Z` and `:latest`, uploads source
+  maps to Sentry, creates a GitHub release and records a Sentry deploy.
+
+Release:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+Then Portainer pulls the new image, or on the Swarm manager:
+
+```bash
+docker stack deploy -c docker-compose.prod.yml --with-registry-auth koromacno
+```
+
+GitHub settings (Settings → Secrets and variables → Actions):
+
+| Name | Kind | Purpose |
+| --- | --- | --- |
+| `SENTRY_AUTH_TOKEN` | secret | Source maps, releases, deploy record |
+| `NEXT_PUBLIC_SENTRY_DSN` | variable | Sentry DSN (public) |
+| `SENTRY_ORG`, `SENTRY_PROJECT` | variable | Optional; default `stegnet` / `koromacno-transparency` |
+| `NEXT_PUBLIC_SITE_URL` | variable | Optional; default `https://koromacno.stegnet.com` |
+| `NEXT_PUBLIC_PUBLISHER_NAME`, `NEXT_PUBLIC_PUBLISHER_ADDRESS`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_HOSTING_PROVIDER` | variable | Legal pages; placeholders if unset |
+
+`NEXT_PUBLIC_*` values are baked into the image at build time, so changing one
+needs a new tag.
+
 ## Content
 
 | What | Where |

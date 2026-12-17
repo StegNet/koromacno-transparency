@@ -1,0 +1,33 @@
+# Dependencies & build output (reinstalled/regenerated inside the image)
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# Version control & CI
+.git
+.github
+
+# Secrets & local env (NEXT_PUBLIC_* come in as build args)
+.env
+.env.*
+!.env.example
+.env.sentry-build-plugin
+.vercel
+
+# Docker / compose
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Editor / tooling / docs
+.vscode
+.claude
+.mcp.json
+README.md
+AGENTS.md
+CLAUDE.md
+npm-debug.log*
+.DS_Store
