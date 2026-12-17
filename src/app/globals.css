@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/public-sans/wght.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens.
+ * Karst-stone grey ground, a dark green-black ink, and one accent taken from
+ * the Kvarner sea off Koromačno. The interface stays almost entirely neutral;
+ * colour is used for links, focus and request status only.
+ */
+:root {
+  --ground: #f3f5f4;
+  --surface: #ffffff;
+  --ink: #18221f;
+  --ink-soft: #3d4a46;
+  --muted-ink: #56635f;
+  --line: rgb(24 34 31 / 0.14);
+  --sea: #0a6468;
+  --sea-deep: #064b4e;
+
+  --st-ok: #2b6a3d;
+  --st-ok-bg: #e5f0e7;
+  --st-part: #7f5300;
+  --st-part-bg: #f6ecd8;
+  --st-wait: #973a2b;
+  --st-wait-bg: #f6e3df;
+
+  --radius: 0.5rem;
+
+  /* shadcn/ui variables mapped onto the palette */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--sea);
+  --primary-foreground: #ffffff;
+  --secondary: #e6ebe9;
+  --secondary-foreground: var(--ink);
+  --muted: #e6ebe9;
+  --muted-foreground: var(--muted-ink);
+  --accent: #e6ebe9;
+  --accent-foreground: var(--ink);
+  --destructive: var(--st-wait);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--sea);
+}
+
+@theme inline {
+  --font-serif: "Literata Variable", Georgia, serif;
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted-ink: var(--muted-ink);
+  --color-line: var(--line);
+  --color-sea: var(--sea);
+  --color-sea-deep: var(--sea-deep);
+  --color-st-ok: var(--st-ok);
+  --color-st-ok-bg: var(--st-ok-bg);
+  --color-st-part: var(--st-part);
+  --color-st-part-bg: var(--st-part-bg);
+  --color-st-wait: var(--st-wait);
+  --color-st-wait-bg: var(--st-wait-bg);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    hyphens: manual;
+  }
+  p, li { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--sea);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection { background: #cfe3e2; }
+}
+
+/* Running text links: one look across the site. */
+.text-link {
+  color: var(--sea);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 120ms ease, color 120ms ease;
+}
+.text-link:hover {
+  color: var(--sea-deep);
+  text-decoration-thickness: 2px;
+}
+
+/* Long-form legal and about pages. */
+.prose-hr {
+  max-width: 68ch;
+}
+.prose-hr h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+}
+.prose-hr h3 {
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.prose-hr p,
+.prose-hr ul,
+.prose-hr ol {
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+}
+.prose-hr ul { list-style: disc; padding-left: 1.25rem; }
+.prose-hr ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-hr li { margin-bottom: 0.35rem; }
+.prose-hr a { color: var(--sea); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose-hr strong { color: var(--ink); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
