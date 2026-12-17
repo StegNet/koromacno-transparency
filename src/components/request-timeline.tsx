@@ -34,16 +34,32 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
   // means nothing, so only the list is shown.
   const hasRequest = events[0].kind === "zahtjev";
   const start = events[0].date;
-  const answered = events.find((e) => e.kind === "odgovor");
-  const end = answered ? events[events.length - 1].date : today;
+  // Still waiting while the last step is ours (request, reminder, follow-up, complaint).
+  const pending = events[events.length - 1].kind !== "odgovor";
+  const end = pending ? today : events[events.length - 1].date;
   const span = Math.max(daysBetween(start, end), LEGAL_DEADLINE_DAYS + 2);
   const pos = (date: string) => (daysBetween(start, date) / span) * 100;
   const deadline = (LEGAL_DEADLINE_DAYS / span) * 100;
 
+  // Put each label on the first row where it clears the previous label.
+  const lastInRow: number[] = [];
+  const rows = events.map((e) => {
+    const x = pos(e.date);
+    let r = lastInRow.findIndex((prev) => x - prev >= 22);
+    if (r === -1) r = lastInRow.length;
+    lastInRow[r] = x;
+    return r;
+  });
+  const rowCount = Math.max(1, lastInRow.length);
+
   return (
     <div>
       {/* Wide: proportional ruler */}
-      <div className={cn("relative hidden h-24", hasRequest && "sm:block")} aria-hidden>
+      <div
+        className={cn("relative hidden", hasRequest && "sm:block")}
+        style={{ height: `${4.5 + rowCount * 1.4}rem` }}
+        aria-hidden
+      >
         <div className="absolute inset-x-0 top-8 h-px bg-line" />
         <div
           className="absolute top-8 h-px bg-ink"
@@ -62,12 +78,6 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
           zakonski rok, {LEGAL_DEADLINE_DAYS}. dan
         </span>
         {(() => {
-          // Put labels of events that sit close together on separate rows.
-          const rows = events.reduce<number[]>((acc, e, i) => {
-            const close = i > 0 && pos(e.date) - pos(events[i - 1].date) < 22;
-            acc.push(close ? (acc[i - 1] + 1) % 2 : 0);
-            return acc;
-          }, []);
           return events.map((e, i) => {
             const left = pos(e.date);
             const row = rows[i];
@@ -103,7 +113,7 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
             );
           });
         })()}
-        {!answered && (
+        {pending && (
           <span
             className="absolute top-[26px] -mr-1.5 size-3 rounded-full border-2 border-dashed border-ink bg-surface"
             style={{ right: 0 }}

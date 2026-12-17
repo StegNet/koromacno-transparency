@@ -45,9 +45,9 @@ export const bodies: Body[] = [
     id: "fzoeu",
     name: "Fond za zaštitu okoliša i energetsku učinkovitost",
     short: "FZOEU",
-    status: "djelomicno",
+    status: "ceka-dopunu",
     statusText:
-      "Dokumenti dostavljeni nakon požurnice. Prateće listove za otpad Fond ne posjeduje.",
+      "Dokumenti su dostavljeni nakon požurnice, ali bez pratećih listova za otpad i bez rješenja za dio zahtjeva koji nije udovoljen. Dopuna je zatražena isti dan, 1. prosinca 2026., i na nju se čeka.",
     subject:
       "Preuzimanje i oporaba otpada s lokacije bivšeg PPK Velebit u Gospiću u tvornici Holcim (Hrvatska) d.o.o. u Koromačnu.",
     asked: [
@@ -60,11 +60,13 @@ export const bodies: Body[] = [
     ],
     missing: [
       "Prateći listovi za otpad (prema Fondu, nalaze se kod Holcima)",
+      "Rješenje za dio zahtjeva koji nije udovoljen",
     ],
     timeline: [
       { date: "2026-10-30", kind: "zahtjev", label: "Zahtjev poslan e-poštom", note: "Na opću adresu Fonda" },
       { date: "2026-11-29", kind: "pozurnica", label: "Požurnica", note: "Do tada nije zaprimljen odgovor ni obavijest o produljenju roka" },
       { date: "2026-12-01", kind: "odgovor", label: "Odgovor i dokumenti", note: "Službenik za informiranje" },
+      { date: "2026-12-01", kind: "dopuna", label: "Zatražena dopuna odgovora", note: "Poslano isti dan kad je stigao odgovor. Rješenje za neudovoljeni dio zahtjeva nije dostavljeno." },
     ],
     drive: "https://drive.google.com/drive/folders/1FkUsnT6fCiJxrHtM3xQmbhPZ3yAIJ50y",
   },
