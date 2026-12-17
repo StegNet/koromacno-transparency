@@ -12,6 +12,7 @@ const kindLabel: Record<TimelineEvent["kind"], string> = {
   pozurnica: "Požurnica",
   odgovor: "Odgovor",
   dopuna: "Dopuna",
+  zalba: "Žalba",
 };
 
 /**
@@ -28,6 +29,9 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
       </p>
     );
   }
+  // Without a dated request the ruler (days since the request, 15-day mark)
+  // means nothing, so only the list is shown.
+  const hasRequest = events[0].kind === "zahtjev";
   const start = events[0].date;
   const answered = events.find((e) => e.kind === "odgovor");
   const end = answered ? events[events.length - 1].date : today;
@@ -38,7 +42,7 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
   return (
     <div>
       {/* Wide: proportional ruler */}
-      <div className="relative hidden h-24 sm:block" aria-hidden>
+      <div className={cn("relative hidden h-24", hasRequest && "sm:block")} aria-hidden>
         <div className="absolute inset-x-0 top-8 h-px bg-line" />
         <div
           className="absolute top-8 h-px bg-ink"
@@ -103,7 +107,7 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
       </div>
 
       {/* Every width: readable list (visible on phones, for screen readers everywhere) */}
-      <ol className="space-y-3 sm:sr-only">
+      <ol className={cn("space-y-3", hasRequest && "sm:sr-only")}>
         {events.map((e, i) => {
           const d = daysBetween(start, e.date);
           return (
@@ -121,7 +125,7 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
                   <span className="font-normal text-muted-ink">
                     {", "}
                     {formatDateShort(e.date)}
-                    {d > 0 ? ` (${daysLabel(d)} nakon zahtjeva)` : ""}
+                    {hasRequest && d > 0 ? ` (${daysLabel(d)} nakon zahtjeva)` : ""}
                   </span>
                 </p>
                 {e.note && <p className="text-[0.95rem] text-ink-soft">{e.note}</p>}

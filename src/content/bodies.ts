@@ -4,7 +4,7 @@ export type Status = "odgovoreno" | "djelomicno" | "ceka";
 
 export type TimelineEvent = {
   date: string; // ISO yyyy-mm-dd
-  kind: "zahtjev" | "pozurnica" | "odgovor" | "dopuna";
+  kind: "zahtjev" | "pozurnica" | "odgovor" | "dopuna" | "zalba";
   label: string;
   note?: string;
 };
@@ -105,13 +105,24 @@ export const bodies: Body[] = [
     name: "Državni inspektorat Republike Hrvatske",
     short: "DIRH",
     status: "ceka",
-    statusText: "Zahtjev je poslan. Odgovor još nije zaprimljen.",
+    statusText:
+      "Tijelo nije odgovorilo na zahtjev. Zbog toga je 7. prosinca 2026. podnesena žalba Povjereniku za informiranje, koji o njoj mora odlučiti u roku od 30 dana (do oko 6. siječnja 2027.).",
     // TODO: add the date the request was sent and its subject.
     subject: "Predmet zahtjeva bit će dopunjen.",
     asked: [],
-    outcome: ["Odgovor još nije zaprimljen."],
+    outcome: [
+      "Državni inspektorat nije odgovorio na zahtjev niti je obavijestio o produljenju roka.",
+      "Zbog nepostupanja po zahtjevu (tzv. šutnja uprave) 7. prosinca 2026. podnesena je žalba Povjereniku za informiranje. Prema čl. 25. st. 4. Zakona o pravu na pristup informacijama Povjerenik mora donijeti i dostaviti rješenje najkasnije 30 dana od predaje uredne žalbe, dakle do oko 6. siječnja 2027.",
+    ],
     missing: [],
-    timeline: [],
+    timeline: [
+      {
+        date: "2026-12-07",
+        kind: "zalba",
+        label: "Žalba Povjereniku za informiranje",
+        note: "Zbog šutnje uprave. Rok za odluku Povjerenika: 30 dana od predaje uredne žalbe, do oko 6. 1. 2027.",
+      },
+    ],
     drive: "https://drive.google.com/drive/folders/1fqfDTGWC_6f0jRMb6Eb3CA3uWJD_4_Uk",
   },
 ];
