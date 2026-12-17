@@ -66,20 +66,10 @@ jobs:
           context: .
           push: true
           provenance: false
-          # NEXT_PUBLIC_* are public (inlined into the browser bundle), so
-          # they are repository variables, not secrets.
           build-args: |
             VERSION=${{ steps.meta.outputs.version }}
             COMMIT_SHA=${{ github.sha }}
-            SENTRY_ORG=${{ vars.SENTRY_ORG || 'stegnet' }}
-            SENTRY_PROJECT=${{ vars.SENTRY_PROJECT || 'koromacno-transparency' }}
-            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://koromacno.stegnet.com' }}
             NEXT_PUBLIC_SENTRY_DSN=${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
-            NEXT_PUBLIC_SENTRY_ENVIRONMENT=production
-            NEXT_PUBLIC_PUBLISHER_NAME=${{ vars.NEXT_PUBLIC_PUBLISHER_NAME }}
-            NEXT_PUBLIC_PUBLISHER_ADDRESS=${{ vars.NEXT_PUBLIC_PUBLISHER_ADDRESS }}
-            NEXT_PUBLIC_CONTACT_EMAIL=${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
-            NEXT_PUBLIC_HOSTING_PROVIDER=${{ vars.NEXT_PUBLIC_HOSTING_PROVIDER }}
           secrets: |
             SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}
           labels: |
@@ -107,7 +97,7 @@ jobs:
     timeout-minutes: 5
     environment:
       name: production
-      url: ${{ vars.PRODUCTION_URL || 'https://koromacno.stegnet.com' }}
+      url: https://koromacno.stegnet.com
     concurrency: production
     env:
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
@@ -117,6 +107,7 @@ jobs:
         # Pinned: this step holds the Sentry token.
         run: npx @sentry/cli@3.7.0 deploys new -e production
         env:
-          SENTRY_ORG: ${{ vars.SENTRY_ORG || 'stegnet' }}
-          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT || 'koromacno-transparency' }}
+          # Same slugs as next.config.ts.
+          SENTRY_ORG: stegnet
+          SENTRY_PROJECT: koromacno-transparency
           SENTRY_RELEASE: koromacno@${{ needs.publish.outputs.version }}

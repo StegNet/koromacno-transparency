@@ -26,8 +26,7 @@ export const dataCollection = {
 /** The DSN is public by design. Add it in the hosting environment. */
 export const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
-export const environment =
-  process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? process.env.NODE_ENV;
+export const environment = process.env.NODE_ENV;
 
 /** 100% in development, 10% in production. Lower it if traffic grows. */
 export const tracesSampleRate =

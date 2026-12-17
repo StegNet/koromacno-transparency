@@ -34,9 +34,8 @@ const nextConfig: NextConfig = {
 };
 
 export default withSentryConfig(nextConfig, {
-  // TODO: set these to your Sentry organization and project slugs.
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
+  org: "stegnet",
+  project: "koromacno-transparency",
 
   // Source maps are uploaded only when SENTRY_AUTH_TOKEN is set (in CI/hosting).
   authToken: process.env.SENTRY_AUTH_TOKEN,

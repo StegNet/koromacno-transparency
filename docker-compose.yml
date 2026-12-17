@@ -2,10 +2,6 @@
 # (Swarm deploys use docker-compose.prod.yml.)
 services:
   koromacno:
-    build:
-      context: .
-      args:
-        NEXT_PUBLIC_SITE_URL: http://localhost:3000
-        NEXT_PUBLIC_SENTRY_ENVIRONMENT: development
+    build: .
     ports:
       - '3000:3000'

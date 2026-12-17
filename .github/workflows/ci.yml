@@ -42,7 +42,6 @@ jobs:
         # No Sentry token: CI builds must not create releases or upload maps.
         env:
           SENTRY_AUTH_TOKEN: ''
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://koromacno.stegnet.com' }}
         run: bun run build
 
   docker:

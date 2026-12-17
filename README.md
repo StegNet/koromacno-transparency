@@ -20,15 +20,14 @@ bun run dev                  # next dev on Node
 bun run build && bun run start
 ```
 
-## Before going live
+## Configuration
 
-1. Fill in the publisher (data controller), contact e-mail and hosting provider
-   in the environment (`NEXT_PUBLIC_PUBLISHER_*`, `NEXT_PUBLIC_CONTACT_EMAIL`,
-   `NEXT_PUBLIC_HOSTING_PROVIDER`). The legal pages show placeholders until then.
-2. Set `NEXT_PUBLIC_SITE_URL` to the real domain (sitemap, canonical links).
-3. Sentry: create a Next.js project in Sentry, then set `NEXT_PUBLIC_SENTRY_DSN`
-   (and `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` for readable stack
-   traces). Without a DSN Sentry stays off. Prefer Sentry's EU data region.
+Site URL, publisher (data controller), contact e-mail and hosting provider are
+hardcoded in `src/config/site.ts`. The only env value is the Sentry DSN
+(`NEXT_PUBLIC_SENTRY_DSN`, a GitHub variable in production; without it Sentry
+stays off). `SENTRY_AUTH_TOKEN` (GitHub secret) enables source map upload.
+Sentry org `stegnet` and project `koromacno-transparency` are hardcoded in
+`next.config.ts` and the publish workflow.
 
 ## Deploy (Docker Swarm)
 
@@ -65,12 +64,10 @@ GitHub settings (Settings → Secrets and variables → Actions):
 | --- | --- | --- |
 | `SENTRY_AUTH_TOKEN` | secret | Source maps, releases, deploy record |
 | `NEXT_PUBLIC_SENTRY_DSN` | variable | Sentry DSN (public) |
-| `SENTRY_ORG`, `SENTRY_PROJECT` | variable | Optional; default `stegnet` / `koromacno-transparency` |
-| `NEXT_PUBLIC_SITE_URL` | variable | Optional; default `https://koromacno.stegnet.com` |
-| `NEXT_PUBLIC_PUBLISHER_NAME`, `NEXT_PUBLIC_PUBLISHER_ADDRESS`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_HOSTING_PROVIDER` | variable | Legal pages; placeholders if unset |
 
-`NEXT_PUBLIC_*` values are baked into the image at build time, so changing one
-needs a new tag.
+Site URL, publisher, contact and hosting are hardcoded in `src/config/site.ts`
+(`NEXT_PUBLIC_*` would be baked in at build time anyway). The DSN is also baked
+in, so changing it needs a new tag.
 
 ## Content
 

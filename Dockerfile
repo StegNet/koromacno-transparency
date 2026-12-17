@@ -25,18 +25,10 @@ WORKDIR /usr/src/app
 
 ARG VERSION
 ARG COMMIT_SHA
-ARG SENTRY_ORG
-ARG SENTRY_PROJECT
-# NEXT_PUBLIC_* are inlined into the bundle at build time, so they are build
-# args, not runtime env. Empty values fall back to the defaults in
-# src/config/site.ts and src/lib/sentry-shared.ts.
-ARG NEXT_PUBLIC_SITE_URL=https://koromacno.stegnet.com
+# The DSN is the only NEXT_PUBLIC_* value: it is inlined into the bundle at
+# build time, so it comes in as a build arg (GitHub variable). Everything else
+# about the site is hardcoded in src/config/site.ts.
 ARG NEXT_PUBLIC_SENTRY_DSN
-ARG NEXT_PUBLIC_SENTRY_ENVIRONMENT=production
-ARG NEXT_PUBLIC_PUBLISHER_NAME
-ARG NEXT_PUBLIC_PUBLISHER_ADDRESS
-ARG NEXT_PUBLIC_CONTACT_EMAIL
-ARG NEXT_PUBLIC_HOSTING_PROVIDER
 
 COPY . .
 
@@ -44,24 +36,13 @@ COPY . .
 # the deploy record in .github/workflows/publish-image.yml.
 ENV CI=true \
     NEXT_TELEMETRY_DISABLED=1 \
-    SENTRY_ORG=${SENTRY_ORG} \
-    SENTRY_PROJECT=${SENTRY_PROJECT} \
     SENTRY_RELEASE=koromacno@${VERSION:-local} \
-    NEXT_PUBLIC_APP_VERSION=${VERSION:-local} \
-    NEXT_PUBLIC_COMMIT_SHA=${COMMIT_SHA:-local} \
-    NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
-    NEXT_PUBLIC_SENTRY_DSN=${NEXT_PUBLIC_SENTRY_DSN} \
-    NEXT_PUBLIC_SENTRY_ENVIRONMENT=${NEXT_PUBLIC_SENTRY_ENVIRONMENT}
+    NEXT_PUBLIC_SENTRY_DSN=${NEXT_PUBLIC_SENTRY_DSN}
 
-# Unset optional publisher vars when empty, so site.ts shows its placeholders
-# instead of a blank. The Sentry token only exists inside this RUN (secret
-# mount, never written to a layer).
+# The Sentry token only exists inside this RUN (secret mount, never written to
+# a layer).
 RUN --mount=type=cache,target=/usr/src/app/.next/cache \
     --mount=type=secret,id=SENTRY_AUTH_TOKEN \
-    for v in NEXT_PUBLIC_PUBLISHER_NAME NEXT_PUBLIC_PUBLISHER_ADDRESS \
-             NEXT_PUBLIC_CONTACT_EMAIL NEXT_PUBLIC_HOSTING_PROVIDER; do \
-      [ -n "$(printenv "$v")" ] || unset "$v"; \
-    done; \
     SENTRY_AUTH_TOKEN="$(cat /run/secrets/SENTRY_AUTH_TOKEN 2>/dev/null)" \
     bun run build
 
