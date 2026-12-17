@@ -20,15 +20,54 @@ bun run dev                  # next dev on Node
 bun run build && bun run start
 ```
 
-## Before going live
+## Configuration
 
-1. Fill in the publisher (data controller), contact e-mail and hosting provider
-   in the environment (`NEXT_PUBLIC_PUBLISHER_*`, `NEXT_PUBLIC_CONTACT_EMAIL`,
-   `NEXT_PUBLIC_HOSTING_PROVIDER`). The legal pages show placeholders until then.
-2. Set `NEXT_PUBLIC_SITE_URL` to the real domain (sitemap, canonical links).
-3. Sentry: create a Next.js project in Sentry, then set `NEXT_PUBLIC_SENTRY_DSN`
-   (and `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` for readable stack
-   traces). Without a DSN Sentry stays off. Prefer Sentry's EU data region.
+Site URL, publisher (data controller), contact e-mail and hosting provider are
+hardcoded in `src/config/site.ts`. The only env value is the Sentry DSN
+(`NEXT_PUBLIC_SENTRY_DSN`, a GitHub variable in production; without it Sentry
+stays off). `SENTRY_AUTH_TOKEN` (GitHub secret) enables source map upload.
+Sentry org `stegnet` and project `koromacno-transparency` are hardcoded in
+`next.config.ts` and the publish workflow.
+
+## Deploy (Docker Swarm)
+
+Same setup as StegNet/frontpage: a Docker image on GHCR, a Swarm stack behind
+Traefik, deploys driven by git tags.
+
+- `Dockerfile`: Bun installs, `next build` (standalone), Node runs `server.js`
+  on port 3000 as the unprivileged `node` user, with a health check.
+- `docker-compose.prod.yml`: Swarm stack (`deploy:` section, Traefik labels for
+  `koromacno.stegnet.com`, zero-downtime `start-first` updates with rollback,
+  read-only filesystem).
+- `docker-compose.yml`: run the production image locally (`docker compose up --build`).
+- `.github/workflows/ci.yml`: lint, typecheck and build on every push and PR,
+  plus a test image build.
+- `.github/workflows/publish-image.yml`: on a `vX.Y.Z` tag, builds and pushes
+  `ghcr.io/stegnet/koromacno-transparency:X.Y.Z` and `:latest`, uploads source
+  maps to Sentry, creates a GitHub release and records a Sentry deploy.
+
+Release:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+Then Portainer pulls the new image, or on the Swarm manager:
+
+```bash
+docker stack deploy -c docker-compose.prod.yml --with-registry-auth koromacno
+```
+
+GitHub settings (Settings → Secrets and variables → Actions):
+
+| Name | Kind | Purpose |
+| --- | --- | --- |
+| `SENTRY_AUTH_TOKEN` | secret | Source maps, releases, deploy record |
+| `NEXT_PUBLIC_SENTRY_DSN` | variable | Sentry DSN (public) |
+
+Site URL, publisher, contact and hosting are hardcoded in `src/config/site.ts`
+(`NEXT_PUBLIC_*` would be baked in at build time anyway). The DSN is also baked
+in, so changing it needs a new tag.
 
 ## Content
 

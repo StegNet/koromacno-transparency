@@ -1,0 +1,7 @@
+# Local run of the production image: docker compose up --build
+# (Swarm deploys use docker-compose.prod.yml.)
+services:
+  koromacno:
+    build: .
+    ports:
+      - '3000:3000'

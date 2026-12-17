@@ -1,0 +1,51 @@
+# Docker Swarm stack, same layout as StegNet/frontpage.
+#
+#   docker stack deploy -c docker-compose.prod.yml --with-registry-auth koromacno
+#
+# Traefik (on the external `traefik` overlay network) terminates TLS and
+# routes koromacno.stegnet.com to the container's port 3000. Portainer, or the
+# command above, pulls the new tag from GHCR after a release.
+services:
+  koromacno:
+    image: ghcr.io/stegnet/koromacno-transparency:${IMAGE_TAG:-latest}
+    networks:
+      - traefik
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    read_only: true
+    tmpfs:
+      # Next writes its ISR/fetch cache here at runtime.
+      - /app/.next/cache
+    # Health check comes from the image (Dockerfile HEALTHCHECK).
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        # Start the new task before stopping the old one: no downtime.
+        order: start-first
+        failure_action: rollback
+        monitor: 30s
+      rollback_config:
+        parallelism: 1
+        order: start-first
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 5
+        window: 2m
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+      labels:
+        traefik.enable: 'true'
+        traefik.docker.network: traefik
+        traefik.http.routers.koromacno.rule: Host(`koromacno.stegnet.com`)
+        traefik.http.services.koromacno.loadbalancer.server.port: '3000'
+
+networks:
+  traefik:
+    external: true

@@ -15,6 +15,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Self-contained server in .next/standalone for the Docker image.
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -32,9 +34,8 @@ const nextConfig: NextConfig = {
 };
 
 export default withSentryConfig(nextConfig, {
-  // TODO: set these to your Sentry organization and project slugs.
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
+  org: "stegnet",
+  project: "koromacno-transparency",
 
   // Source maps are uploaded only when SENTRY_AUTH_TOKEN is set (in CI/hosting).
   authToken: process.env.SENTRY_AUTH_TOKEN,
@@ -42,4 +43,8 @@ export default withSentryConfig(nextConfig, {
 
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
+
+  // Set by the Dockerfile (koromacno@<version>); the deploy is recorded with
+  // the same name in .github/workflows/publish-image.yml.
+  release: { name: process.env.SENTRY_RELEASE },
 });
