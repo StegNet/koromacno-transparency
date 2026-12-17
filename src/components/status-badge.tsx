@@ -1,4 +1,4 @@
-import { CircleCheckIcon, ContrastIcon, HourglassIcon, type LucideIcon } from "lucide-react";
+import { CircleCheckIcon, CircleXIcon, ContrastIcon, HourglassIcon, type LucideIcon } from "lucide-react";
 
 import { type Status, statusLabel } from "@/content/bodies";
 import { cn } from "@/lib/utils";
@@ -6,13 +6,17 @@ import { cn } from "@/lib/utils";
 const styles: Record<Status, string> = {
   odgovoreno: "bg-st-ok-bg text-st-ok",
   djelomicno: "bg-st-part-bg text-st-part",
+  "ceka-dopunu": "bg-st-part-bg text-st-part",
   ceka: "bg-st-wait-bg text-st-wait",
+  "nije-odgovorilo": "bg-st-wait-bg text-st-wait",
 };
 
 const marks: Record<Status, LucideIcon> = {
   odgovoreno: CircleCheckIcon,
   djelomicno: ContrastIcon,
+  "ceka-dopunu": HourglassIcon,
   ceka: HourglassIcon,
+  "nije-odgovorilo": CircleXIcon,
 };
 
 export function StatusBadge({ status, className }: { status: Status; className?: string }) {

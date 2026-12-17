@@ -2,11 +2,11 @@ import { LandmarkIcon } from "lucide-react";
 import Link from "next/link";
 
 import { RequestTimeline } from "@/components/request-timeline";
+import { ComplaintNotice } from "@/components/complaint-notice";
 import { StatusBadge } from "@/components/status-badge";
 import { type Body, LEGAL_DEADLINE_DAYS, responseDays } from "@/content/bodies";
 import { docsForBody } from "@/content/documents";
 import { site } from "@/config/site";
-import { daysLabel } from "@/lib/format";
 
 export function BodyLedger({ bodies }: { bodies: Body[] }) {
   return (
@@ -35,15 +35,20 @@ function BodyRow({ body }: { body: Body }) {
             </Link>
           </h3>
           <p className="mt-1.5 text-[0.975rem] text-ink-soft sm:pl-9">{body.statusText}</p>
+          {body.complaint && (
+            <div className="mt-4 sm:pl-9">
+              <ComplaintNotice complaint={body.complaint} compact />
+            </div>
+          )}
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 sm:flex-col sm:items-end">
           <StatusBadge status={body.status} />
           <p className="text-sm text-muted-ink sm:text-right">
             {days !== null ? (
               <>
-                Odgovor za{" "}
+                Odgovor nakon{" "}
                 <span className={days > LEGAL_DEADLINE_DAYS ? "font-semibold text-ink" : ""}>
-                  {daysLabel(days)}
+                  {days} dana
                 </span>
               </>
             ) : (

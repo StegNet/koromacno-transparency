@@ -1,6 +1,6 @@
 export type BodyId = "fzoeu" | "mzozt" | "dirh";
 
-export type Status = "odgovoreno" | "djelomicno" | "ceka";
+export type Status = "odgovoreno" | "djelomicno" | "ceka-dopunu" | "ceka" | "nije-odgovorilo";
 
 export type TimelineEvent = {
   date: string; // ISO yyyy-mm-dd
@@ -21,12 +21,16 @@ export type Body = {
   missing: string[];
   timeline: TimelineEvent[];
   drive: string;
+  /** A complaint to the Information Commissioner, shown prominently. */
+  complaint?: { filed: string; deadline: string; reason: string };
 };
 
 export const statusLabel: Record<Status, string> = {
   odgovoreno: "Odgovoreno",
   djelomicno: "Djelomično odgovoreno",
+  "ceka-dopunu": "Čeka se odgovor na dopunu",
   ceka: "Čeka se odgovor",
+  "nije-odgovorilo": "Nije odgovorilo",
 };
 
 /**
@@ -68,9 +72,9 @@ export const bodies: Body[] = [
     id: "mzozt",
     name: "Ministarstvo zaštite okoliša i zelene tranzicije",
     short: "MZOZT",
-    status: "djelomicno",
+    status: "ceka-dopunu",
     statusText:
-      "Dostavljen opsežan odgovor. Za dio zahtjeva zatražena je dopuna, na koju se čeka.",
+      "Dostavljen je opsežan odgovor, ali bez dijela traženih dokumenata i bez rješenja za dio zahtjeva koji nije udovoljen. Dopuna je zatražena 17. prosinca 2026. i na nju se čeka.",
     subject:
       "Okolišna dozvola, praćenje emisija i gospodarenje otpadom u tvornici cementa Holcim (Hrvatska) d.o.o. u Koromačnu.",
     asked: [
@@ -96,7 +100,12 @@ export const bodies: Body[] = [
     timeline: [
       { date: "2026-10-30", kind: "zahtjev", label: "Zahtjev poslan e-poštom", note: "Na adresu za pristup informacijama" },
       { date: "2026-12-01", kind: "odgovor", label: "Odgovor i dokumenti", note: "Zamjenik službenika za informiranje" },
-      { date: "2026-12-01", kind: "dopuna", label: "Zatražena dopuna odgovora", note: "Pet točaka koje nisu riješene" },
+      {
+        date: "2026-12-17",
+        kind: "dopuna",
+        label: "Zatražena dopuna odgovora",
+        note: "Pet točaka koje nisu riješene, uključujući rješenje za neudovoljeni dio zahtjeva. Poruka je zbog propusta na našoj strani poslana tek 17. prosinca, iako je pripremljena odmah nakon odgovora.",
+      },
     ],
     drive: "https://drive.google.com/drive/folders/1jcrv_XEi6tpvjGNGlK6qmS695Di0mVa4",
   },
@@ -104,9 +113,14 @@ export const bodies: Body[] = [
     id: "dirh",
     name: "Državni inspektorat Republike Hrvatske",
     short: "DIRH",
-    status: "ceka",
+    status: "nije-odgovorilo",
     statusText:
-      "Tijelo nije odgovorilo na zahtjev. Zbog toga je 7. prosinca 2026. podnesena žalba Povjereniku za informiranje, koji o njoj mora odlučiti u roku od 60 dana (do oko 5. veljače 2027.).",
+      "Tijelo nije odgovorilo na zahtjev niti je obavijestilo o produljenju roka.",
+    complaint: {
+      filed: "2026-12-07",
+      deadline: "2027-02-05",
+      reason: "šutnje uprave, jer tijelo nije odgovorilo na zahtjev",
+    },
     // TODO: add the date the request was sent and its subject.
     subject: "Predmet zahtjeva bit će dopunjen.",
     asked: [],

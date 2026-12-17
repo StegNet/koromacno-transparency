@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ComplaintNotice } from "@/components/complaint-notice";
 import { Correspondence } from "@/components/correspondence";
 import { DocumentRow } from "@/components/document-row";
 import { Container, TitleIcon } from "@/components/page-header";
@@ -23,7 +24,6 @@ import { bodies, getBody, LEGAL_DEADLINE_DAYS, responseDays } from "@/content/bo
 import { mailsForBody } from "@/content/correspondence";
 import { docsForBody } from "@/content/documents";
 import { site } from "@/config/site";
-import { daysLabel } from "@/lib/format";
 
 export function generateStaticParams() {
   return bodies.map((b) => ({ body: b.id }));
@@ -62,11 +62,17 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
         <StatusBadge status={body.status} />
         {days !== null && (
           <span className="text-[0.95rem] text-muted-ink">
-            Odgovor za {daysLabel(days)}
+            Odgovor nakon {days} dana
             {days > LEGAL_DEADLINE_DAYS ? ` (zakonski rok je ${LEGAL_DEADLINE_DAYS} dana)` : ""}
           </span>
         )}
       </div>
+
+      {body.complaint && (
+        <div className="mt-8">
+          <ComplaintNotice complaint={body.complaint} />
+        </div>
+      )}
 
       <section aria-labelledby="tijek" className="mt-10 rounded-lg border border-line bg-surface p-5 sm:p-8">
         <H2 id="tijek" icon={CalendarClockIcon} className="mb-6">
@@ -146,7 +152,7 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
           </ul>
         ) : (
           <p className="border-t border-line pt-5 text-ink-soft">
-            {body.status === "ceka"
+            {body.status === "ceka" || body.status === "nije-odgovorilo"
               ? "Tijelo još nije dostavilo dokumente."
               : "Dokumenti iz ovog odgovora još nisu objavljeni. Objavit ćemo ih kad uklonimo osobne podatke."}
           </p>
