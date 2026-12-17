@@ -4,12 +4,14 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { pageIcon } from "@/lib/icons";
 import { site } from "@/config/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Politika privatnosti",
-  description: "Koje osobne podatke ova stranica obrađuje, zašto i koja su vaša prava.",
-  alternates: { canonical: "/privatnost" },
-};
+  description:
+    "Koje osobne podatke ova stranica obrađuje, zašto i koja su vaša prava.",
+  path: "/privatnost",
+});
 
 export default function PrivacyPage() {
   const p = site.publisher;

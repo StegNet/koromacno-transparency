@@ -4,12 +4,14 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { pageIcon } from "@/lib/icons";
 import { site } from "@/config/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "O projektu",
-  description: "Zašto ova stranica postoji, kako su dokumenti dobiveni i obrađeni te kako je korištena umjetna inteligencija.",
-  alternates: { canonical: "/o-projektu" },
-};
+  description:
+    "Zašto ova stranica postoji, kako su dokumenti dobiveni i obrađeni te kako je korištena umjetna inteligencija.",
+  path: "/o-projektu",
+});
 
 export default function AboutPage() {
   return (

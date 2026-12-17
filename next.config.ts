@@ -17,6 +17,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Self-contained server in .next/standalone for the Docker image.
   output: "standalone",
+  // Fonts read with fs by the Open Graph image routes.
+  outputFileTracingIncludes: {
+    "/**/opengraph-image": ["./src/app/_og/fonts/*.ttf"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

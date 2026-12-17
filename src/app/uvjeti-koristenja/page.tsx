@@ -3,12 +3,14 @@ import Link from "next/link";
 
 import { LegalPage } from "@/components/legal-page";
 import { pageIcon } from "@/lib/icons";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Uvjeti korištenja",
-  description: "Uvjeti pod kojima se može koristiti ova stranica i objavljeni dokumenti.",
-  alternates: { canonical: "/uvjeti-koristenja" },
-};
+  description:
+    "Uvjeti pod kojima se može koristiti ova stranica i objavljeni dokumenti.",
+  path: "/uvjeti-koristenja",
+});
 
 export default function TermsPage() {
   return (

@@ -20,10 +20,12 @@ import { DocumentRow } from "@/components/document-row";
 import { Container, TitleIcon } from "@/components/page-header";
 import { RequestTimeline } from "@/components/request-timeline";
 import { StatusBadge } from "@/components/status-badge";
-import { bodies, getBody, LEGAL_DEADLINE_DAYS, responseDays } from "@/content/bodies";
+import { bodies, getBody, LEGAL_DEADLINE_DAYS, responseDays, statusLabel } from "@/content/bodies";
 import { mailsForBody } from "@/content/correspondence";
 import { docsForBody } from "@/content/documents";
 import { site } from "@/config/site";
+import { clip, pageMeta } from "@/lib/meta";
+import { JsonLd, breadcrumbs } from "@/components/json-ld";
 
 export function generateStaticParams() {
   return bodies.map((b) => ({ body: b.id }));
@@ -32,11 +34,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/zahtjevi/[body]">): Promise<Metadata> {
   const body = getBody((await params).body);
   if (!body) return {};
-  return {
+  return pageMeta({
     title: `${body.name}: zahtjev za pristup informacijama`,
-    description: body.statusText,
-    alternates: { canonical: `/zahtjevi/${body.id}` },
-  };
+    description: clip(`${statusLabel[body.status]}. ${body.statusText}`),
+    path: `/zahtjevi/${body.id}`,
+    ownImage: true,
+  });
 }
 
 export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">) {
@@ -48,6 +51,12 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
 
   return (
     <Container className="pt-8 sm:pt-12">
+      <JsonLd
+        data={breadcrumbs([
+          ["Status zahtjeva", "/zahtjevi"],
+          [body.name, `/zahtjevi/${body.id}`],
+        ])}
+      />
       <nav aria-label="Putanja" className="text-sm">
         <Link href="/zahtjevi" className="text-link inline-flex min-h-11 items-center gap-1.5">
           <ArrowLeftIcon aria-hidden className="size-4" />

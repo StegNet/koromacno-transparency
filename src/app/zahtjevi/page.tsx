@@ -4,13 +4,14 @@ import { BodyLedger } from "@/components/body-ledger";
 import { Container, PageHeader } from "@/components/page-header";
 import { pageIcon } from "@/lib/icons";
 import { bodies } from "@/content/bodies";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Status zahtjeva",
   description:
     "Kojim su tijelima javne vlasti poslani zahtjevi za pristup informacijama o Koromačnu, kada su odgovorila i što je dostavljeno.",
-  alternates: { canonical: "/zahtjevi" },
-};
+  path: "/zahtjevi",
+});
 
 export default function RequestsPage() {
   return (

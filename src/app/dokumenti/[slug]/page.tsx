@@ -16,6 +16,9 @@ import { getBody } from "@/content/bodies";
 import { categoryLabel, documents, getDoc } from "@/content/documents";
 import { formatBytes, formatDate, pagesLabel } from "@/lib/format";
 import { categoryIcon } from "@/lib/icons";
+import { clip, pageMeta } from "@/lib/meta";
+import { JsonLd, breadcrumbs } from "@/components/json-ld";
+import { site } from "@/config/site";
 
 export function generateStaticParams() {
   return documents.map((d) => ({ slug: d.slug }));
@@ -24,12 +27,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/dokumenti/[slug]">): Promise<Metadata> {
   const doc = getDoc((await params).slug);
   if (!doc) return {};
-  return {
+  return pageMeta({
     title: doc.title,
-    description: doc.summary.slice(0, 200),
-    alternates: { canonical: `/dokumenti/${doc.slug}` },
-    openGraph: { type: "article", title: doc.title, description: doc.summary.slice(0, 200) },
-  };
+    description: clip(doc.summary),
+    path: `/dokumenti/${doc.slug}`,
+    type: "article",
+    ownImage: true,
+  });
 }
 
 const formatName: Record<string, string> = { pdf: "PDF", xlsx: "Excel", png: "PNG slika" };
@@ -55,6 +59,30 @@ export default async function DocumentPage({ params }: PageProps<"/dokumenti/[sl
 
   return (
     <Container className="pt-8 sm:pt-12">
+      <JsonLd
+        data={[
+          breadcrumbs([
+            ["Dokumenti", "/dokumenti"],
+            [doc.title, `/dokumenti/${doc.slug}`],
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "DigitalDocument",
+            name: doc.title,
+            description: doc.summary,
+            url: `${site.url}/dokumenti/${doc.slug}`,
+            inLanguage: "hr",
+            ...(doc.docDate ? { dateCreated: doc.docDate } : {}),
+            datePublished: site.updated,
+            author: { "@type": "Organization", name: doc.author },
+            sourceOrganization: { "@type": "GovernmentOrganization", name: body.name },
+            publisher: { "@type": "Organization", name: site.publisher.name, url: site.url },
+            encodingFormat: { pdf: "application/pdf", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", png: "image/png" }[doc.format],
+            contentUrl: `${site.url}${doc.file}`,
+            isAccessibleForFree: true,
+          },
+        ]}
+      />
       <nav aria-label="Putanja" className="text-sm">
         <Link href="/dokumenti" className="text-link inline-flex min-h-11 items-center gap-1.5">
           <ArrowLeftIcon aria-hidden className="size-4" />

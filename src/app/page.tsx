@@ -7,6 +7,10 @@ import { Container } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { bodies } from "@/content/bodies";
 import { documents } from "@/content/documents";
+import { pageMeta } from "@/lib/meta";
+import { site } from "@/config/site";
+
+export const metadata = pageMeta({ description: site.description, path: "/" });
 
 export default function Home() {
   const latest = documents.filter((d) => d.docDate?.startsWith("2026")).slice(0, 5);

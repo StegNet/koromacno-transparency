@@ -4,13 +4,14 @@ import { DocumentBrowser } from "@/components/document-browser";
 import { Container, PageHeader } from "@/components/page-header";
 import { pageIcon } from "@/lib/icons";
 import { documents } from "@/content/documents";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Dokumenti",
   description:
     "Svi dokumenti dobiveni zahtjevima za pristup informacijama o tvornici cementa u Koromačnu, s kratkim sažetkom svakoga.",
-  alternates: { canonical: "/dokumenti" },
-};
+  path: "/dokumenti",
+});
 
 export default function DocumentsPage() {
   return (

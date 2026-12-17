@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { pageIcon } from "@/lib/icons";
 import { site } from "@/config/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Ispravci i uklanjanje sadržaja",
-  description: "Kako zatražiti ispravak sažetka, uklanjanje osobnog podatka ili objavu odgovora.",
-  alternates: { canonical: "/ispravci" },
-};
+  description:
+    "Kako zatražiti ispravak sažetka, uklanjanje osobnog podatka ili objavu odgovora.",
+  path: "/ispravci",
+});
 
 export default function CorrectionsPage() {
   const email = site.publisher.email;

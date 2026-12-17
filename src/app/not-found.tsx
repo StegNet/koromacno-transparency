@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/page-header";
+
+export const metadata: Metadata = {
+  title: "Stranica ne postoji",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

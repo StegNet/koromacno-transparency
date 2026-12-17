@@ -3,12 +3,14 @@ import Link from "next/link";
 
 import { LegalPage } from "@/components/legal-page";
 import { pageIcon } from "@/lib/icons";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Kolačići",
-  description: "Ova stranica ne koristi kolačiće ni slične tehnologije praćenja.",
-  alternates: { canonical: "/kolacici" },
-};
+  description:
+    "Ova stranica ne koristi kolačiće ni slične tehnologije praćenja.",
+  path: "/kolacici",
+});
 
 export default function CookiesPage() {
   return (
