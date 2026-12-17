@@ -43,8 +43,10 @@ export default function AboutPage() {
       <ul>
         <li>Dokumenti su objavljeni u cijelosti, onako kako su dostavljeni.</li>
         <li>
-          Prije objave zacrnjeni su osobni podaci osoba koje ne djeluju kao
-          službenici, a iz datoteka su uklonjeni skriveni metapodaci. Detalji
+          Prije objave prekriveni su privatni kontakt-podaci osoba koje ne
+          djeluju kao službenici (bijelo polje s oznakom StegNet; crna polja
+          potječu od samih tijela), a iz datoteka su uklonjeni skriveni
+          metapodaci. Detalji
           su u <Link href="/privatnost">Politici privatnosti</Link>.
         </li>
         <li>
@@ -66,7 +68,7 @@ export default function AboutPage() {
       <ul>
         <li>pisanje dijela programskog koda stranice;</li>
         <li>čitanje dokumenata i pripremu sažetaka i ključnih podataka;</li>
-        <li>pronalaženje osobnih podataka koje treba zacrniti;</li>
+        <li>pronalaženje osobnih podataka koje treba prekriti;</li>
         <li>nacrte pravnih tekstova.</li>
       </ul>
       <p>

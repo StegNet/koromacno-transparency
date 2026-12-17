@@ -41,7 +41,7 @@ export default function TermsPage() {
           se smiju umnožavati samo u cijelosti.
         </li>
         <li>
-          Ne smijete pokušavati ponovno otkriti zacrnjene osobne podatke niti
+          Ne smijete pokušavati ponovno otkriti prekrivene osobne podatke niti
           ih objavljivati.
         </li>
         <li>

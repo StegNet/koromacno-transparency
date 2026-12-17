@@ -112,18 +112,26 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Zacrnjeno:</strong> imena, potpisi, osobni brojevi telefona,
-          adrese e-pošte i drugi podaci fizičkih osoba koje ne djeluju kao
-          službenici (npr. zaposlenici tvrtki ispod razine uprave, osoblje
-          laboratorija, građani koji su sudjelovali u javnoj raspravi),
-          registarske oznake vozila i prepoznatljiva lica na fotografijama.
-          Uklonjeni su i skriveni metapodaci datoteka.
+          <strong>Prekrili smo mi:</strong> privatne brojeve mobitela i druge
+          privatne kontakt-podatke fizičkih osoba koje ne djeluju kao
+          službenici, te imena građana koji su kao privatne osobe sudjelovali u
+          javnoj raspravi. Takva mjesta prekrivena su bijelim poljem s oznakom
+          StegNet, tako da se uvijek vidi što smo prekrili mi. Uklonjeni su i
+          skriveni metapodaci datoteka.
         </li>
         <li>
-          <strong>Nije zacrnjeno:</strong> imena dužnosnika i službenika kada
-          postupaju u službenom svojstvu, imena članova stručnog povjerenstva u
-          upravnom postupku, imena članova uprave trgovačkih društava koja su
-          ionako javno upisana u sudski registar te podaci o pravnim osobama.
+          <strong>Crna polja</strong> potječu od tijela koje je dokument
+          dostavilo i ostavljena su kako jesu. Ako je tijelo podatak prekrilo
+          samo vizualno (pa je tekst ispod i dalje bio dostupan), takvu smo
+          stranicu pretvorili u sliku kako se prekriveni podatak ne bi mogao
+          očitati.
+        </li>
+        <li>
+          <strong>Nije prekriveno:</strong> imena, potpisi i službeni kontakti
+          dužnosnika i službenika te članova stručnog povjerenstva u upravnom
+          postupku, imena članova uprave trgovačkih društava, imena i
+          poslovni kontakti zaposlenika tvrtki i laboratorija u njihovoj
+          poslovnoj ulozi te podaci o pravnim osobama.
         </li>
       </ul>
       <p>

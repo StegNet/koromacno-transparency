@@ -162,9 +162,10 @@
   ],
   "file": "/dokumenti/mzozt/2-roo-ozo-2023.pdf",
   "format": "pdf",
-  "bytes": 495034,
-  "redactions": 5,
-  "received": "2026-12-01"
+  "bytes": 491979,
+  "redactions": 0,
+  "received": "2026-12-01",
+  "authorityRedacted": true
  },
  {
   "slug": "3-roo-ozo-2024",
@@ -183,9 +184,10 @@
   ],
   "file": "/dokumenti/mzozt/3-roo-ozo-2024.pdf",
   "format": "pdf",
-  "bytes": 556928,
-  "redactions": 5,
-  "received": "2026-12-01"
+  "bytes": 559472,
+  "redactions": 0,
+  "received": "2026-12-01",
+  "authorityRedacted": true
  },
  {
   "slug": "4-roo-ozo-2025",
@@ -204,9 +206,10 @@
   ],
   "file": "/dokumenti/mzozt/4-roo-ozo-2025.pdf",
   "format": "pdf",
-  "bytes": 558774,
-  "redactions": 4,
-  "received": "2026-12-01"
+  "bytes": 558691,
+  "redactions": 0,
+  "received": "2026-12-01",
+  "authorityRedacted": true
  },
  {
   "slug": "obavijest-27-5-2026",
@@ -246,8 +249,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-10-toc.pdf",
   "format": "pdf",
-  "bytes": 187765,
-  "redactions": 1,
+  "bytes": 102810,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -288,8 +291,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-2-27-3-2026.pdf",
   "format": "pdf",
-  "bytes": 355439,
-  "redactions": 1,
+  "bytes": 109507,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -309,8 +312,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-3-15-05-2026.pdf",
   "format": "pdf",
-  "bytes": 274055,
-  "redactions": 1,
+  "bytes": 103508,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -330,8 +333,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-4-i-533-13-26-hg.pdf",
   "format": "pdf",
-  "bytes": 1617910,
-  "redactions": 18,
+  "bytes": 1198715,
+  "redactions": 2,
   "received": "2026-12-01"
  },
  {
@@ -351,8 +354,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-5-i-533-13-26-hg-prilog1.pdf",
   "format": "pdf",
-  "bytes": 405915,
-  "redactions": 3,
+  "bytes": 258284,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -372,8 +375,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-6-i-576-13-26-hg.pdf",
   "format": "pdf",
-  "bytes": 1610556,
-  "redactions": 18,
+  "bytes": 1117393,
+  "redactions": 2,
   "received": "2026-12-01"
  },
  {
@@ -393,8 +396,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-7-i-576-13-26-hg-prilog1.pdf",
   "format": "pdf",
-  "bytes": 402999,
-  "redactions": 3,
+  "bytes": 256885,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -413,8 +416,8 @@
   ],
   "file": "/dokumenti/mzozt/privitak-8-toc-29-7-2026.pdf",
   "format": "pdf",
-  "bytes": 243521,
-  "redactions": 1,
+  "bytes": 99138,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -454,8 +457,8 @@
   ],
   "file": "/dokumenti/mzozt/zapisnik-1-sjednica.pdf",
   "format": "pdf",
-  "bytes": 1352454,
-  "redactions": 7,
+  "bytes": 253346,
+  "redactions": 0,
   "received": "2026-12-01"
  },
  {
@@ -475,8 +478,8 @@
   ],
   "file": "/dokumenti/mzozt/zapisnik-2-sjednica.pdf",
   "format": "pdf",
-  "bytes": 1178492,
-  "redactions": 16,
+  "bytes": 968045,
+  "redactions": 4,
   "received": "2026-12-01"
  }
 ]

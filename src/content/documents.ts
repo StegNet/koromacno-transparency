@@ -24,6 +24,7 @@ export type Doc = {
   format: string;
   bytes: number;
   redactions: number;
+  authorityRedacted?: boolean;
   received: string;
 };
 

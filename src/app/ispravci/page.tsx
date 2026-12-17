@@ -19,7 +19,7 @@ export default function CorrectionsPage() {
       <h2>Što nam možete poslati</h2>
       <ul>
         <li><strong>Ispravak sažetka</strong> koji netočno prenosi sadržaj dokumenta.</li>
-        <li><strong>Zahtjev za uklanjanje osobnog podatka</strong> koji smo propustili zacrniti, ili prigovor na objavu vašeg imena.</li>
+        <li><strong>Zahtjev za uklanjanje osobnog podatka</strong> koji smo propustili prekriti, ili prigovor na objavu vašeg imena.</li>
         <li><strong>Odgovor ili očitovanje</strong> osobe, tijela ili tvrtke na koje se dokument odnosi. Uz suglasnost objavit ćemo ga uz dokument.</li>
         <li><strong>Prigovor nositelja autorskog prava.</strong></li>
         <li><strong>Novi status zahtjeva</strong>, ako ste tijelo javne vlasti i dostavili ste odgovor koji ovdje nije prikazan.</li>
@@ -37,7 +37,7 @@ export default function CorrectionsPage() {
       <ul>
         <li>Potvrdu primitka šaljemo u pravilu u roku od tri radna dana.</li>
         <li>
-          Osobni podatak koji je očito trebalo zacrniti uklanjamo odmah po
+          Osobni podatak koji je očito trebalo prekriti uklanjamo odmah po
           provjeri, a dokument privremeno skidamo dok ga ne ispravimo.
         </li>
         <li>

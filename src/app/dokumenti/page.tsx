@@ -19,8 +19,8 @@ export default function DocumentsPage() {
         lead={
           <p>
             {documents.length} dokumenata koje su dostavila tijela javne vlasti,
-            od najnovijeg prema najstarijem. Osobni podaci osoba koje nisu
-            službenici zacrnjeni su prije objave.
+            od najnovijeg prema najstarijem. Privatni kontakt-podaci osoba koje
+            nisu službenici prekriveni su prije objave oznakom StegNet.
           </p>
         }
       />

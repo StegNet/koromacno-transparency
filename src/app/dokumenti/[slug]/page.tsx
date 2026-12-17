@@ -113,8 +113,11 @@ export default async function DocumentPage({ params }: PageProps<"/dokumenti/[sl
             </dl>
             <p className="mt-4 text-[0.875rem] leading-relaxed text-muted-ink">
               {doc.redactions > 0
-                ? "U ovom dokumentu zacrnjeni su osobni podaci (imena, potpisi, kontakti ili slično) osoba koje ne djeluju kao službenici. Ostatak dokumenta nije mijenjan."
-                : "Dokument je objavljen bez izmjena sadržaja."}{" "}
+                ? `Na ${doc.redactions === 1 ? "jednom mjestu" : `${doc.redactions} mjesta`} prekrili smo privatne podatke osoba koje ne djeluju kao službenici (bijelo polje s oznakom StegNet). Ostatak dokumenta nije mijenjan.`
+                : "Nismo prekrivali ništa u sadržaju dokumenta."}{" "}
+              {doc.authorityRedacted
+                ? "Crna polja prekrilo je tijelo koje je dokument dostavilo; te smo stranice pretvorili u sliku kako se tekst ispod njih ne bi mogao očitati."
+                : null}{" "}
               Skriveni metapodaci uklonjeni su iz datoteke.
             </p>
           </aside>

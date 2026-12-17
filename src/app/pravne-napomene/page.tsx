@@ -36,8 +36,8 @@ export default function LegalNoticePage() {
         85/15 i 69/22). Taj zakon jamči pravo na pristup informacijama koje
         posjeduju tijela javne vlasti i pravo na njihovu ponovnu uporabu.
         Dokumente objavljujemo onakve kakve smo ih primili, uz jedinu iznimku:
-        prije objave zacrnjeni su osobni podaci fizičkih osoba koje ne djeluju
-        kao službenici (vidi{" "}
+        prije objave prekriveni su privatni kontakt-podaci fizičkih osoba koje
+        ne djeluju kao službenici, i to bijelim poljem s oznakom StegNet (vidi{" "}
         <Link href="/privatnost">Politiku privatnosti</Link>) i uklonjeni su
         skriveni metapodaci datoteka. Zbog toga elektronički potpisi u
         izmijenjenim datotekama više nisu valjani. Izvorne primjerke čuvamo i,
@@ -106,7 +106,7 @@ export default function LegalNoticePage() {
         Stranica je djelomično izrađena uz pomoć umjetne inteligencije. AI alati
         korišteni su za pisanje dijela programskog koda, za pripremu sažetaka i
         ključnih podataka iz dokumenata, za pronalaženje osobnih podataka koje
-        treba zacrniti i za nacrte pravnih tekstova. Rezultate je pregledao
+        treba prekriti i za nacrte pravnih tekstova. Rezultate je pregledao
         čovjek, ali u njima i dalje može biti pogrešaka. Zato je uz svaki
         sažetak dostupan izvorni dokument.
       </p>
@@ -121,7 +121,7 @@ export default function LegalNoticePage() {
       <h2>Ispravci</h2>
       <p>
         Trudimo se da sve bude točno. Ako uočite pogrešku, netočan sažetak ili
-        osobni podatak koji je trebalo zacrniti, pošaljite nam poruku prema
+        osobni podatak koji je trebalo prekriti, pošaljite nam poruku prema
         uputama na stranici <Link href="/ispravci">Ispravci i uklanjanje
         sadržaja</Link>. Opravdane ispravke objavljujemo bez odgode.
       </p>
