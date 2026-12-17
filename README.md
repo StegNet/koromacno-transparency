@@ -10,11 +10,19 @@ and Sentry. Mobile first, no cookies, no analytics, self-hosted fonts.
 
 ## Run locally
 
+Dependencies are installed with npm; the app itself runs on the
+[Bun](https://bun.sh) runtime (the `dev`, `build` and `start` scripts call
+`bun --bun next …`), so Bun must be installed on the machine and the host.
+
 ```bash
 npm install
 cp .env.example .env.local   # fill in what you have
-npm run dev
+npm run dev                  # bun --bun next dev
+npm run build && npm start   # production build and server on Bun
 ```
+
+`@sentry/bun` is a dependency because `@sentry/nextjs` loads it when the server
+runs on Bun.
 
 ## Before going live
 

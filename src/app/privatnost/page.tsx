@@ -114,8 +114,8 @@ export default function PrivacyPage() {
         <li>
           <strong>Prekrili smo mi:</strong> privatne brojeve mobitela i druge
           privatne kontakt-podatke fizičkih osoba koje ne djeluju kao
-          službenici, te imena građana koji su kao privatne osobe sudjelovali u
-          javnoj raspravi. Takva mjesta prekrivena su bijelim poljem s oznakom
+          službenici (osobne brojeve mobitela, privatne adrese e-pošte i kućne
+          adrese). Takva mjesta prekrivena su bijelim poljem s oznakom
           StegNet, tako da se uvijek vidi što smo prekrili mi. Uklonjeni su i
           skriveni metapodaci datoteka.
         </li>
