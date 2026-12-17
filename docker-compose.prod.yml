@@ -43,7 +43,7 @@ services:
       labels:
         traefik.enable: 'true'
         traefik.docker.network: traefik
-        traefik.http.routers.koromacno.rule: Host(`${DOMAIN:-koromacno.stegnet.com}`)
+        traefik.http.routers.koromacno.rule: Host(`koromacno.stegnet.com`)
         traefik.http.services.koromacno.loadbalancer.server.port: '3000'
 
 networks:
