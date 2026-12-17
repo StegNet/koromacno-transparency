@@ -1,10 +1,12 @@
 "use client";
 
+import { LandmarkIcon, type LucideIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { DocumentRow } from "@/components/document-row";
 import { bodies, type BodyId } from "@/content/bodies";
 import { type Category, categoryLabel, type Doc } from "@/content/documents";
+import { categoryIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 function normalize(s: string) {
@@ -55,7 +57,7 @@ export function DocumentBrowser({ docs }: { docs: Doc[] }) {
             { value: "sve", label: "Sva tijela" },
             ...bodies
               .filter((b) => docs.some((d) => d.body === b.id))
-              .map((b) => ({ value: b.id, label: b.short })),
+              .map((b) => ({ value: b.id, label: b.short, icon: LandmarkIcon })),
           ]}
         />
         <FilterGroup
@@ -64,7 +66,7 @@ export function DocumentBrowser({ docs }: { docs: Doc[] }) {
           onChange={(v) => setCategory(v as Category | "sve")}
           options={[
             { value: "sve", label: "Sve vrste" },
-            ...categories.map((c) => ({ value: c, label: categoryLabel[c] })),
+            ...categories.map((c) => ({ value: c, label: categoryLabel[c], icon: categoryIcon[c] })),
           ]}
         />
       </div>
@@ -110,7 +112,7 @@ function FilterGroup({
   label: string;
   value: string;
   onChange: (v: string) => void;
-  options: { value: string; label: string }[];
+  options: { value: string; label: string; icon?: LucideIcon }[];
 }) {
   return (
     <fieldset>
@@ -125,12 +127,13 @@ function FilterGroup({
               aria-pressed={active}
               onClick={() => onChange(o.value)}
               className={cn(
-                "mx-1 min-h-11 rounded-md border px-3.5 text-[0.95rem] transition-colors active:translate-y-px",
+                "mx-1 inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 text-[0.95rem] transition-colors active:translate-y-px",
                 active
                   ? "border-ink bg-ink text-surface"
                   : "border-line bg-surface text-ink-soft hover:border-ink/40 hover:text-ink",
               )}
             >
+              {o.icon && <o.icon aria-hidden className="size-4" />}
               {o.label}
             </button>
           );

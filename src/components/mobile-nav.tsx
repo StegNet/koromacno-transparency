@@ -14,6 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { legalNav, nav } from "@/config/site";
+import { pageIcon } from "@/lib/icons";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -38,30 +39,38 @@ export function MobileNav() {
         </SheetHeader>
         <nav aria-label="Izbornik za mobitel" className="px-4">
           <ul className="border-t border-line">
-            {[{ href: "/", label: "Početna" }, ...nav].map((item) => (
-              <li key={item.href} className="border-b border-line">
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-14 items-center font-serif text-xl text-ink"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {[{ href: "/", label: "Početna" }, ...nav].map((item) => {
+              const Icon = pageIcon[item.href];
+              return (
+                <li key={item.href} className="border-b border-line">
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-14 items-center gap-3 font-serif text-xl text-ink"
+                  >
+                    <Icon aria-hidden className="size-5 text-sea" />
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <ul className="mt-8 space-y-1">
-            {legalNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center text-[0.95rem] text-ink-soft"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {legalNav.map((item) => {
+              const Icon = pageIcon[item.href];
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-11 items-center gap-2.5 text-[0.95rem] text-ink-soft"
+                  >
+                    <Icon aria-hidden className="size-4 text-muted-ink" />
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </SheetContent>

@@ -1,13 +1,21 @@
-import { DownloadIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  ListChecksIcon,
+  ScanTextIcon,
+  StampIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Container } from "@/components/page-header";
+import { Container, TitleIcon } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { getBody } from "@/content/bodies";
 import { categoryLabel, documents, getDoc } from "@/content/documents";
 import { formatBytes, formatDate, pagesLabel } from "@/lib/format";
+import { categoryIcon } from "@/lib/icons";
 
 export function generateStaticParams() {
   return documents.map((d) => ({ slug: d.slug }));
@@ -48,23 +56,31 @@ export default async function DocumentPage({ params }: PageProps<"/dokumenti/[sl
   return (
     <Container className="pt-8 sm:pt-12">
       <nav aria-label="Putanja" className="text-sm">
-        <Link href="/dokumenti" className="text-link inline-flex min-h-11 items-center">
+        <Link href="/dokumenti" className="text-link inline-flex min-h-11 items-center gap-1.5">
+          <ArrowLeftIcon aria-hidden className="size-4" />
           Svi dokumenti
         </Link>
       </nav>
       <article>
-        <h1 className="mt-2 max-w-[30ch] text-[1.75rem] font-semibold leading-[1.18] text-ink sm:text-[2.35rem]">
+        <TitleIcon icon={categoryIcon[doc.category]} className="mt-4" />
+        <h1 className="mt-4 max-w-[30ch] text-[1.75rem] font-semibold leading-[1.18] text-ink sm:text-[2.35rem]">
           {doc.title}
         </h1>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_18rem] lg:gap-14">
           <div>
-            <h2 className="text-lg font-semibold text-ink">Sažetak</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-ink">
+              <ScanTextIcon aria-hidden className="size-5 text-sea" strokeWidth={1.75} />
+              Sažetak
+            </h2>
             <p className="mt-2 max-w-[68ch] text-[1.05rem] leading-[1.7] text-ink-soft">{doc.summary}</p>
 
             {doc.keyFacts.length > 0 && (
               <>
-                <h2 className="mt-8 text-lg font-semibold text-ink">Ključni podaci iz dokumenta</h2>
+                <h2 className="mt-8 flex items-center gap-2 text-lg font-semibold text-ink">
+                  <ListChecksIcon aria-hidden className="size-5 text-sea" strokeWidth={1.75} />
+                  Ključni podaci iz dokumenta
+                </h2>
                 <ul className="mt-3 max-w-[68ch] divide-y divide-line border-y border-line">
                   {doc.keyFacts.map((f) => (
                     <li key={f} className="py-2.5 text-ink-soft">
@@ -98,8 +114,9 @@ export default async function DocumentPage({ params }: PageProps<"/dokumenti/[sl
                 href={doc.file}
                 target="_blank"
                 rel="noopener"
-                className="text-link mt-2 flex min-h-11 items-center justify-center text-[0.95rem]"
+                className="text-link mt-2 flex min-h-11 items-center justify-center gap-1.5 text-[0.95rem]"
               >
+                <ExternalLinkIcon aria-hidden className="size-4" />
                 Otvori u pregledniku
               </a>
             )}
@@ -112,6 +129,7 @@ export default async function DocumentPage({ params }: PageProps<"/dokumenti/[sl
               ))}
             </dl>
             <p className="mt-4 text-[0.875rem] leading-relaxed text-muted-ink">
+              <StampIcon aria-hidden className="mr-1.5 inline size-4 -translate-y-px text-ink-soft" />
               {doc.redactions > 0
                 ? `Na ${doc.redactions === 1 ? "jednom mjestu" : `${doc.redactions} mjesta`} prekrili smo privatne podatke osoba koje ne djeluju kao službenici (bijelo polje s oznakom StegNet). Ostatak dokumenta nije mijenjan.`
                 : "Nismo prekrivali ništa u sadržaju dokumenta."}{" "}

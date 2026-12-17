@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LegalPage } from "@/components/legal-page";
+import { pageIcon } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Uvjeti korištenja",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Uvjeti korištenja">
+    <LegalPage
+      icon={pageIcon["/uvjeti-koristenja"]} title="Uvjeti korištenja">
       <p>
         Korištenjem ove stranice prihvaćate ove uvjete. Stranica nema
         registraciju ni korisničke račune i ne naplaćuje se.

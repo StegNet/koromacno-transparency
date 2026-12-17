@@ -1,3 +1,4 @@
+import { LandmarkIcon } from "lucide-react";
 import Link from "next/link";
 
 import { RequestTimeline } from "@/components/request-timeline";
@@ -24,7 +25,8 @@ function BodyRow({ body }: { body: Body }) {
     <li className="border-b border-line py-7 sm:py-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <div className="max-w-[46ch]">
-          <h3 className="text-[1.3rem] font-semibold leading-snug text-ink sm:text-[1.45rem]">
+          <h3 className="flex items-start gap-3 text-[1.3rem] font-semibold leading-snug text-ink sm:text-[1.45rem]">
+            <LandmarkIcon aria-hidden className="mt-1 size-5 shrink-0 text-sea sm:size-6" strokeWidth={1.75} />
             <Link
               href={`/zahtjevi/${body.id}`}
               className="underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-sea"
@@ -32,7 +34,7 @@ function BodyRow({ body }: { body: Body }) {
               {body.name}
             </Link>
           </h3>
-          <p className="mt-1.5 text-[0.975rem] text-ink-soft">{body.statusText}</p>
+          <p className="mt-1.5 text-[0.975rem] text-ink-soft sm:pl-9">{body.statusText}</p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 sm:flex-col sm:items-end">
           <StatusBadge status={body.status} />

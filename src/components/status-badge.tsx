@@ -1,3 +1,5 @@
+import { CircleCheckIcon, ContrastIcon, HourglassIcon, type LucideIcon } from "lucide-react";
+
 import { type Status, statusLabel } from "@/content/bodies";
 import { cn } from "@/lib/utils";
 
@@ -7,13 +9,14 @@ const styles: Record<Status, string> = {
   ceka: "bg-st-wait-bg text-st-wait",
 };
 
-const marks: Record<Status, string> = {
-  odgovoreno: "●",
-  djelomicno: "◐",
-  ceka: "○",
+const marks: Record<Status, LucideIcon> = {
+  odgovoreno: CircleCheckIcon,
+  djelomicno: ContrastIcon,
+  ceka: HourglassIcon,
 };
 
 export function StatusBadge({ status, className }: { status: Status; className?: string }) {
+  const Icon = marks[status];
   return (
     <span
       className={cn(
@@ -22,9 +25,7 @@ export function StatusBadge({ status, className }: { status: Status; className?:
         className,
       )}
     >
-      <span aria-hidden className="text-[0.7rem] leading-none">
-        {marks[status]}
-      </span>
+      <Icon aria-hidden className="size-3.5" strokeWidth={2.25} />
       {statusLabel[status]}
     </span>
   );

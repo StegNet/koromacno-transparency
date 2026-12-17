@@ -1,10 +1,22 @@
+import {
+  ArrowLeftIcon,
+  CalendarClockIcon,
+  CircleAlertIcon,
+  FileQuestionMarkIcon,
+  FilesIcon,
+  FolderOpenIcon,
+  LandmarkIcon,
+  type LucideIcon,
+  MailsIcon,
+  MessageSquareTextIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Correspondence } from "@/components/correspondence";
 import { DocumentRow } from "@/components/document-row";
-import { Container } from "@/components/page-header";
+import { Container, TitleIcon } from "@/components/page-header";
 import { RequestTimeline } from "@/components/request-timeline";
 import { StatusBadge } from "@/components/status-badge";
 import { bodies, getBody, LEGAL_DEADLINE_DAYS, responseDays } from "@/content/bodies";
@@ -37,11 +49,13 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
   return (
     <Container className="pt-8 sm:pt-12">
       <nav aria-label="Putanja" className="text-sm">
-        <Link href="/zahtjevi" className="text-link inline-flex min-h-11 items-center">
+        <Link href="/zahtjevi" className="text-link inline-flex min-h-11 items-center gap-1.5">
+          <ArrowLeftIcon aria-hidden className="size-4" />
           Svi zahtjevi
         </Link>
       </nav>
-      <h1 className="mt-2 max-w-[24ch] text-[2rem] font-semibold leading-[1.12] text-ink sm:text-[2.6rem]">
+      <TitleIcon icon={LandmarkIcon} className="mt-4" />
+      <h1 className="mt-4 max-w-[24ch] text-[2rem] font-semibold leading-[1.12] text-ink sm:text-[2.6rem]">
         {body.name}
       </h1>
       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -55,17 +69,17 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
       </div>
 
       <section aria-labelledby="tijek" className="mt-10 rounded-lg border border-line bg-surface p-5 sm:p-8">
-        <h2 id="tijek" className="mb-6 text-xl font-semibold text-ink">
+        <H2 id="tijek" icon={CalendarClockIcon} className="mb-6">
           Tijek zahtjeva
-        </h2>
+        </H2>
         <RequestTimeline body={body} today={site.updated} />
       </section>
 
       <div className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-12">
         <section aria-labelledby="predmet">
-          <h2 id="predmet" className="text-xl font-semibold text-ink">
+          <H2 id="predmet" icon={FileQuestionMarkIcon}>
             Što smo pitali
-          </h2>
+          </H2>
           <p className="mt-3 text-ink-soft">{body.subject}</p>
           {body.asked.length > 0 && (
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink-soft">
@@ -76,9 +90,9 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
           )}
         </section>
         <section aria-labelledby="odgovor">
-          <h2 id="odgovor" className="text-xl font-semibold text-ink">
+          <H2 id="odgovor" icon={MessageSquareTextIcon}>
             Što je odgovoreno
-          </h2>
+          </H2>
           <div className="mt-3 space-y-3 text-ink-soft">
             {body.outcome.map((o) => (
               <p key={o}>{o}</p>
@@ -89,9 +103,9 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
 
       {body.missing.length > 0 && (
         <section aria-labelledby="nedostaje" className="mt-12 border-l-2 border-st-part pl-5">
-          <h2 id="nedostaje" className="text-xl font-semibold text-ink">
+          <H2 id="nedostaje" icon={CircleAlertIcon}>
             Što još nedostaje
-          </h2>
+          </H2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink-soft">
             {body.missing.map((m) => (
               <li key={m}>{m}</li>
@@ -102,9 +116,9 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
 
       {mails.length > 0 && (
         <section aria-labelledby="prepiska" className="mt-14">
-          <h2 id="prepiska" className="text-2xl font-semibold text-ink">
+          <H2 id="prepiska" icon={MailsIcon} large>
             Prepiska
-          </h2>
+          </H2>
           <p className="mt-2 mb-4 max-w-[68ch] text-[0.95rem] text-ink-soft">
             Tekst poruka razmijenjenih s tijelom, onako kako su poslane. Izostavili smo privatne
             kontakt-podatke podnositelja, potpise s kontaktima i standardne izjave o povjerljivosti
@@ -116,10 +130,11 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
 
       <section aria-labelledby="dokumenti" className="mt-14">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="dokumenti" className="text-2xl font-semibold text-ink">
+          <H2 id="dokumenti" icon={FilesIcon} large>
             Dostavljeni dokumenti
-          </h2>
-          <a href={body.drive} className="text-link inline-flex min-h-11 items-center text-[0.95rem]" rel="noopener">
+          </H2>
+          <a href={body.drive} className="text-link inline-flex min-h-11 items-center gap-1.5 text-[0.95rem]" rel="noopener">
+            <FolderOpenIcon aria-hidden className="size-4" />
             Mapa na Google Driveu
           </a>
         </div>
@@ -138,5 +153,29 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
         )}
       </section>
     </Container>
+  );
+}
+
+function H2({
+  id,
+  icon: Icon,
+  large = false,
+  className = "",
+  children,
+}: {
+  id: string;
+  icon: LucideIcon;
+  large?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <h2
+      id={id}
+      className={`flex items-center gap-2.5 font-semibold text-ink ${large ? "text-2xl" : "text-xl"} ${className}`}
+    >
+      <Icon aria-hidden className={`${large ? "size-6" : "size-5"} shrink-0 text-sea`} strokeWidth={1.75} />
+      {children}
+    </h2>
   );
 }

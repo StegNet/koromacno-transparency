@@ -5,6 +5,7 @@ import {
   type TimelineEvent,
 } from "@/content/bodies";
 import { daysLabel, formatDateShort } from "@/lib/format";
+import { eventIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 const kindLabel: Record<TimelineEvent["kind"], string> = {
@@ -88,9 +89,13 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
                   )}
                 />
                 <span
-                  className="whitespace-nowrap text-[0.8125rem] leading-tight"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-[0.8125rem] leading-tight"
                   style={{ marginTop: `${0.5 + row * 1.4}rem` }}
                 >
+                  {(() => {
+                    const Icon = eventIcon[e.kind];
+                    return <Icon className={cn("size-3.5", e.kind === "odgovor" ? "text-sea" : "text-ink")} />;
+                  })()}
                   <span className="font-semibold text-ink">{kindLabel[e.kind]}</span>{" "}
                   <span className="text-muted-ink">{formatDateShort(e.date)}</span>
                 </span>
@@ -110,15 +115,22 @@ export function RequestTimeline({ body, today }: { body: Body; today: string }) 
       <ol className={cn("space-y-3", hasRequest && "sm:sr-only")}>
         {events.map((e, i) => {
           const d = daysBetween(start, e.date);
+          const Icon = eventIcon[e.kind];
           return (
             <li key={`${e.kind}-${i}`} className="grid grid-cols-[auto_1fr] gap-x-3">
               <span
                 aria-hidden
                 className={cn(
-                  "mt-2 size-2.5 rounded-full",
-                  e.kind === "odgovor" ? "bg-sea" : "bg-ink",
+                  "mt-0.5 inline-flex size-6 items-center justify-center rounded-full border",
+                  e.kind === "odgovor"
+                    ? "border-sea text-sea"
+                    : e.kind === "zalba"
+                      ? "border-st-part text-st-part"
+                      : "border-line text-ink",
                 )}
-              />
+              >
+                <Icon className="size-3.5" strokeWidth={2} />
+              </span>
               <div>
                 <p className="font-semibold leading-snug text-ink">
                   {e.label}

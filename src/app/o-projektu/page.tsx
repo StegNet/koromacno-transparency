@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LegalPage } from "@/components/legal-page";
+import { pageIcon } from "@/lib/icons";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <LegalPage
+      icon={pageIcon["/o-projektu"]}
       title="O projektu"
       lead={
         <p>

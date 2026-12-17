@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LegalPage } from "@/components/legal-page";
+import { pageIcon } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Kolačići",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Kolačići">
+    <LegalPage
+      icon={pageIcon["/kolacici"]} title="Kolačići">
       <p>
         <strong>Ova stranica ne postavlja kolačiće</strong> i ne sprema podatke
         u vaš preglednik (ni u lokalnu pohranu ni u pohranu sesije). Zato vas ne

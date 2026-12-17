@@ -1,6 +1,7 @@
 "use client";
 
 import * as Sentry from "@sentry/nextjs";
+import { BugIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export function FeedbackButton() {
       className="min-h-11"
       hidden={!ready}
     >
+      <BugIcon aria-hidden className="size-4" />
       Prijavi tehničku grešku
     </Button>
   );

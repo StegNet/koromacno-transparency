@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/legal-page";
+import { pageIcon } from "@/lib/icons";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default function CorrectionsPage() {
   const email = site.publisher.email;
   return (
     <LegalPage
+      icon={pageIcon["/ispravci"]}
       title="Ispravci i uklanjanje sadržaja"
       lead={<p>Ako nešto nije točno ili nije trebalo biti objavljeno, želimo to znati.</p>}
     >

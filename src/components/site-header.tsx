@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { MobileNav } from "@/components/mobile-nav";
 import { nav, site } from "@/config/site";
+import { pageIcon } from "@/lib/icons";
 
 export function SiteHeader() {
   return (
@@ -24,16 +25,20 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Glavna navigacija" className="hidden sm:block">
           <ul className="flex items-center gap-1">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-secondary hover:text-ink"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((item) => {
+              const Icon = pageIcon[item.href];
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-secondary hover:text-ink"
+                  >
+                    <Icon aria-hidden className="size-4 text-sea" />
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
         <MobileNav />

@@ -1,3 +1,4 @@
+import { InboxIcon, PaperclipIcon, SendIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { Mail, MailBlock } from "@/content/correspondence";
@@ -57,7 +58,12 @@ export function Correspondence({ mails }: { mails: Mail[] }) {
         <li key={idx} className="border-b border-line">
           <details className="group">
             <summary className="flex min-h-11 cursor-pointer list-none flex-col gap-1 py-4 [&::-webkit-details-marker]:hidden">
-              <span className="text-[0.85rem] text-muted-ink">
+              <span className="inline-flex items-center gap-1.5 text-[0.85rem] text-muted-ink">
+                {m.direction === "out" ? (
+                  <SendIcon aria-hidden className="size-3.5" />
+                ) : (
+                  <InboxIcon aria-hidden className="size-3.5 text-sea" />
+                )}
                 {formatDate(m.date)}, {m.direction === "out" ? "poslano tijelu" : "odgovor tijela"}
               </span>
               <span className="font-semibold text-ink group-open:underline">{m.subject}</span>
@@ -66,7 +72,12 @@ export function Correspondence({ mails }: { mails: Mail[] }) {
             <div className="max-w-[68ch] space-y-3 pb-6 text-[0.95rem] leading-relaxed text-ink-soft">
               <p className="text-[0.85rem] text-muted-ink">Prima: {m.to}</p>
               <Blocks blocks={m.blocks} />
-              {m.attachments && <p className="text-[0.85rem] text-muted-ink">{m.attachments}</p>}
+              {m.attachments && (
+                <p className="flex items-start gap-1.5 text-[0.85rem] text-muted-ink">
+                  <PaperclipIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+                  {m.attachments}
+                </p>
+              )}
             </div>
           </details>
         </li>

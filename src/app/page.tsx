@@ -1,3 +1,4 @@
+import { BookOpenIcon, FilesIcon, LandmarkIcon } from "lucide-react";
 import Link from "next/link";
 
 import { BodyLedger } from "@/components/body-ledger";
@@ -24,10 +25,16 @@ export default function Home() {
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-12 px-6 text-base">
-            <Link href="/dokumenti">Pregledaj dokumente</Link>
+            <Link href="/dokumenti">
+              <FilesIcon aria-hidden className="size-5" />
+              Pregledaj dokumente
+            </Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="h-12 bg-surface px-6 text-base">
-            <Link href="/zahtjevi">Status zahtjeva</Link>
+            <Link href="/zahtjevi">
+              <LandmarkIcon aria-hidden className="size-5" />
+              Status zahtjeva
+            </Link>
           </Button>
         </div>
       </Container>
@@ -35,7 +42,8 @@ export default function Home() {
       <section aria-labelledby="tijela" className="bg-surface py-12 sm:py-16">
         <Container>
           <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <h2 id="tijela" className="text-[1.75rem] font-semibold text-ink sm:text-[2rem]">
+            <h2 id="tijela" className="flex items-center gap-3 text-[1.75rem] font-semibold text-ink sm:text-[2rem]">
+              <LandmarkIcon aria-hidden className="size-7 shrink-0 text-sea" strokeWidth={1.6} />
               Tko je odgovorio i kada
             </h2>
             <p className="max-w-[44ch] text-[0.95rem] text-muted-ink">
@@ -49,7 +57,8 @@ export default function Home() {
 
       <section aria-labelledby="novo" className="py-12 sm:py-16">
         <Container>
-          <h2 id="novo" className="mb-6 text-[1.75rem] font-semibold text-ink sm:text-[2rem]">
+          <h2 id="novo" className="mb-6 flex items-center gap-3 text-[1.75rem] font-semibold text-ink sm:text-[2rem]">
+            <FilesIcon aria-hidden className="size-7 shrink-0 text-sea" strokeWidth={1.6} />
             Dokumenti iz 2026.
           </h2>
           <ul>
@@ -68,7 +77,8 @@ export default function Home() {
       <section aria-labelledby="kontekst" className="border-t border-line py-12 sm:py-16">
         <Container>
           <div className="grid gap-8 sm:grid-cols-[1fr_1.3fr] sm:gap-16">
-            <h2 id="kontekst" className="text-[1.75rem] font-semibold text-ink sm:text-[2rem]">
+            <h2 id="kontekst" className="flex items-start gap-3 text-[1.75rem] font-semibold text-ink sm:text-[2rem]">
+              <BookOpenIcon aria-hidden className="mt-1.5 size-7 shrink-0 text-sea" strokeWidth={1.6} />
               Kako čitati ove dokumente
             </h2>
             <div className="space-y-4 text-ink-soft">

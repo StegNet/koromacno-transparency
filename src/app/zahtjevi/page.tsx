@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { BodyLedger } from "@/components/body-ledger";
 import { Container, PageHeader } from "@/components/page-header";
+import { pageIcon } from "@/lib/icons";
 import { bodies } from "@/content/bodies";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RequestsPage() {
   return (
     <>
       <PageHeader
+        icon={pageIcon["/zahtjevi"]}
         title="Status zahtjeva po tijelima"
         lead={
           <p>

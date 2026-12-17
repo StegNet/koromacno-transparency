@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { DocumentBrowser } from "@/components/document-browser";
 import { Container, PageHeader } from "@/components/page-header";
+import { pageIcon } from "@/lib/icons";
 import { documents } from "@/content/documents";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function DocumentsPage() {
   return (
     <>
       <PageHeader
+        icon={pageIcon["/dokumenti"]}
         title="Dokumenti"
         lead={
           <p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LegalPage } from "@/components/legal-page";
+import { pageIcon } from "@/lib/icons";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 export default function LegalNoticePage() {
   const p = site.publisher;
   return (
-    <LegalPage title="Pravne napomene i impresum">
+    <LegalPage
+      icon={pageIcon["/pravne-napomene"]} title="Pravne napomene i impresum">
       <h2>Impresum</h2>
       <p>
         <strong>Nakladnik i odgovorna osoba:</strong> {p.name}
