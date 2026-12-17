@@ -105,13 +105,18 @@ export const bodies: Body[] = [
     name: "Državni inspektorat Republike Hrvatske",
     short: "DIRH",
     status: "ceka",
-    statusText: "Zahtjev je poslan. Odgovor još nije zaprimljen.",
-    // TODO: add the date the request was sent and its subject.
+    statusText:
+      "Zahtjev je poslan 7. prosinca 2026. Zakonski rok za odgovor je 15 dana od zaprimanja (oko 22. prosinca 2026.), a tijelo ga uz obavijest može produljiti za još 15 dana.",
+    // TODO: add the request's subject once known.
     subject: "Predmet zahtjeva bit će dopunjen.",
     asked: [],
-    outcome: ["Odgovor još nije zaprimljen."],
+    outcome: [
+      "Odgovor još nije zaprimljen. Prema čl. 20. Zakona o pravu na pristup informacijama tijelo mora odlučiti u roku od 15 dana od zaprimanja zahtjeva (za zahtjev poslan 7. prosinca 2026. to je oko 22. prosinca 2026.). Rok se uz obavijest može produljiti za još 15 dana (čl. 22.).",
+    ],
     missing: [],
-    timeline: [],
+    timeline: [
+      { date: "2026-12-07", kind: "zahtjev", label: "Zahtjev poslan" },
+    ],
     drive: "https://drive.google.com/drive/folders/1fqfDTGWC_6f0jRMb6Eb3CA3uWJD_4_Uk",
   },
 ];
