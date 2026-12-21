@@ -10,7 +10,7 @@ export const site = {
   url: "https://koromacno.stegnet.com",
   locale: "hr_HR",
   /** Date of the last content update, shown in the footer and legal pages. */
-  updated: "2026-12-17",
+  updated: "2026-12-21",
 
   /**
    * The publisher is the data controller under the GDPR and the

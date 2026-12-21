@@ -50,6 +50,40 @@
     }
    ],
    "attachments": "Uz poruku je dostavljeno sedam dokumenata, objavljenih u nastavku ove stranice."
+  },
+  {
+   "date": "2026-12-18",
+   "direction": "in",
+   "from": "Danijel Orlić, Fond za zaštitu okoliša i energetsku učinkovitost",
+   "to": "Julija Škoro, Holcim (Hrvatska) d.o.o.; u kopiji podnositelj zahtjeva",
+   "subject": "[ustupanje zahtjeva za pristup informacijama Holcimu]",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Poštovana,"
+    },
+    {
+     "t": "p",
+     "x": "temeljem odredbe članka 21. stavak 1. Zakona o pravu na pristup informacijama (Narodne novine, br. 25/13, 85/15 i 69/22) ustupamo predmetni zahtjev za pristup informacijama na nadležno postupanje u dijelu koji se odnosi na točke 2. i 3."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "direction": "in",
+   "from": "Danijel Orlić, Fond za zaštitu okoliša i energetsku učinkovitost",
+   "to": "Podnositelj zahtjeva; u kopiji Julija Škoro, Holcim (Hrvatska) d.o.o.",
+   "subject": "[odgovor na zahtjev za dopunom]",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Poštovani,"
+    },
+    {
+     "t": "p",
+     "x": "Nastavno na Vaš Zahtjev za dopunom informacija, molim da se obratite gospođi Juliji Škoro voditeljici održivost kako bi izvršili uvid u iste."
+    }
+   ]
   }
  ],
  "mzozt": [
@@ -461,6 +495,42 @@
     }
    ],
    "attachments": "Privitci: zahtjev od 30. 10. 2026. i ispis požurnice od 29. 11. 2026. Ne objavljujemo ih jer sadrže osobne podatke podnositelja; njihov je sadržaj prikazan na ovoj stranici."
+  }
+ ],
+ "holcim": [
+  {
+   "date": "2026-12-18",
+   "direction": "in",
+   "from": "Danijel Orlić, Fond za zaštitu okoliša i energetsku učinkovitost",
+   "to": "Julija Škoro, Holcim (Hrvatska) d.o.o.; u kopiji podnositelj zahtjeva",
+   "subject": "[ustupanje zahtjeva za pristup informacijama Holcimu]",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Poštovana,"
+    },
+    {
+     "t": "p",
+     "x": "temeljem odredbe članka 21. stavak 1. Zakona o pravu na pristup informacijama (Narodne novine, br. 25/13, 85/15 i 69/22) ustupamo predmetni zahtjev za pristup informacijama na nadležno postupanje u dijelu koji se odnosi na točke 2. i 3."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "direction": "in",
+   "from": "Danijel Orlić, Fond za zaštitu okoliša i energetsku učinkovitost",
+   "to": "Podnositelj zahtjeva; u kopiji Julija Škoro, Holcim (Hrvatska) d.o.o.",
+   "subject": "[odgovor na zahtjev za dopunom]",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Poštovani,"
+    },
+    {
+     "t": "p",
+     "x": "Nastavno na Vaš Zahtjev za dopunom informacija, molim da se obratite gospođi Juliji Škoro voditeljici održivost kako bi izvršili uvid u iste."
+    }
+   ]
   }
  ]
 }

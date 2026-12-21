@@ -5,7 +5,6 @@ import {
   FileQuestionMarkIcon,
   FilesIcon,
   FolderOpenIcon,
-  LandmarkIcon,
   type LucideIcon,
   MailsIcon,
   MessageSquareTextIcon,
@@ -25,6 +24,7 @@ import { mailsForBody } from "@/content/correspondence";
 import { docsForBody } from "@/content/documents";
 import { site } from "@/config/site";
 import { clip, pageMeta } from "@/lib/meta";
+import { bodyIcon } from "@/lib/icons";
 import { JsonLd, breadcrumbs } from "@/components/json-ld";
 
 export function generateStaticParams() {
@@ -63,7 +63,7 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
           Svi zahtjevi
         </Link>
       </nav>
-      <TitleIcon icon={LandmarkIcon} className="mt-4" />
+      <TitleIcon icon={bodyIcon(body)} className="mt-4" />
       <h1 className="mt-4 max-w-[24ch] text-[2rem] font-semibold leading-[1.12] text-ink sm:text-[2.6rem]">
         {body.name}
       </h1>
@@ -162,7 +162,9 @@ export default async function BodyPage({ params }: PageProps<"/zahtjevi/[body]">
         ) : (
           <p className="border-t border-line pt-5 text-ink-soft">
             {body.status === "ceka" || body.status === "nije-odgovorilo"
-              ? "Tijelo još nije dostavilo dokumente."
+              ? body.company
+                ? "Društvo još nije dostavilo dokumente."
+                : "Tijelo još nije dostavilo dokumente."
               : "Dokumenti iz ovog odgovora još nisu objavljeni. Objavit ćemo ih kad uklonimo osobne podatke."}
           </p>
         )}

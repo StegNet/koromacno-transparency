@@ -1,4 +1,4 @@
-import { LandmarkIcon } from "lucide-react";
+import { FactoryIcon, LandmarkIcon } from "lucide-react";
 import Link from "next/link";
 
 import { RequestTimeline } from "@/components/request-timeline";
@@ -26,7 +26,11 @@ function BodyRow({ body }: { body: Body }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <div className="max-w-[46ch]">
           <h3 className="flex items-start gap-3 text-[1.3rem] font-semibold leading-snug text-ink sm:text-[1.45rem]">
-            <LandmarkIcon aria-hidden className="mt-1 size-5 shrink-0 text-sea sm:size-6" strokeWidth={1.75} />
+            {body.company ? (
+              <FactoryIcon aria-hidden className="mt-1 size-5 shrink-0 text-sea sm:size-6" strokeWidth={1.75} />
+            ) : (
+              <LandmarkIcon aria-hidden className="mt-1 size-5 shrink-0 text-sea sm:size-6" strokeWidth={1.75} />
+            )}
             <Link
               href={`/zahtjevi/${body.id}`}
               className="underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-sea"

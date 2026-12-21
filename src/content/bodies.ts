@@ -1,10 +1,16 @@
-export type BodyId = "fzoeu" | "mzozt" | "dirh";
+export type BodyId = "fzoeu" | "mzozt" | "dirh" | "holcim";
 
-export type Status = "odgovoreno" | "djelomicno" | "ceka-dopunu" | "ceka" | "nije-odgovorilo";
+export type Status =
+  | "odgovoreno"
+  | "djelomicno"
+  | "ceka-dopunu"
+  | "ceka"
+  | "nije-odgovorilo"
+  | "ustupljeno";
 
 export type TimelineEvent = {
   date: string; // ISO yyyy-mm-dd
-  kind: "zahtjev" | "pozurnica" | "odgovor" | "dopuna" | "zalba";
+  kind: "zahtjev" | "pozurnica" | "odgovor" | "dopuna" | "zalba" | "ustup";
   label: string;
   note?: string;
 };
@@ -21,6 +27,8 @@ export type Body = {
   missing: string[];
   timeline: TimelineEvent[];
   drive: string;
+  /** A company the request was passed on to, not a public authority. */
+  company?: boolean;
   /** A complaint to the Information Commissioner, shown prominently. */
   complaint?: { filed: string; deadline: string; reason: string };
 };
@@ -31,6 +39,7 @@ export const statusLabel: Record<Status, string> = {
   "ceka-dopunu": "Čeka se odgovor na dopunu",
   ceka: "Čeka se odgovor",
   "nije-odgovorilo": "Nije odgovorilo",
+  ustupljeno: "Zaključeno, upućeno Holcimu",
 };
 
 /**
@@ -45,9 +54,9 @@ export const bodies: Body[] = [
     id: "fzoeu",
     name: "Fond za zaštitu okoliša i energetsku učinkovitost",
     short: "FZOEU",
-    status: "ceka-dopunu",
+    status: "ustupljeno",
     statusText:
-      "Dokumenti su dostavljeni nakon požurnice, ali bez pratećih listova za otpad i bez rješenja za dio zahtjeva koji nije udovoljen. Dopuna je zatražena isti dan, 1. prosinca 2026., i na nju se čeka.",
+      "Dokumenti su dostavljeni nakon požurnice. Točke 2. i 3. zahtjeva Fond je 18. prosinca 2026. ustupio društvu Holcim, a na zatraženu dopunu 21. prosinca uputio je na uvid kod Holcima. Rješenje za neudovoljeni dio zahtjeva nije dostavljeno.",
     subject:
       "Preuzimanje i oporaba otpada s lokacije bivšeg PPK Velebit u Gospiću u tvornici Holcim (Hrvatska) d.o.o. u Koromačnu.",
     asked: [
@@ -57,16 +66,18 @@ export const bodies: Body[] = [
     outcome: [
       "Fond je 1. prosinca 2026. dostavio Odluku Vlade RH, odluku o produljenju roka, ugovor o usluzi nadzora, dva izvješća nadzora, ispitne izvještaje o uzorcima otpada iz 2024. i elaborate o procjeni opasnih svojstava otpada iz srpnja 2026.",
       "Fond navodi da prateći listovi i drugi dokumenti o sljedivosti nisu dio njegovih poslovnih procesa, nego su u nadležnosti i vlasništvu društva Holcim (Hrvatska) d.o.o., pa ih ne može dostaviti.",
+      "Na temelju čl. 21. st. 1. Zakona o pravu na pristup informacijama Fond je 18. prosinca 2026. ustupio zahtjev u dijelu koji se odnosi na točke 2. i 3. društvu Holcim (Hrvatska) d.o.o. na nadležno postupanje. Na zatraženu dopunu odgovorio je 21. prosinca 2026. uputom da se za uvid obratimo Juliji Škoro, voditeljici održivosti u Holcimu. Time je postupak pred Fondom za nas završen, a nastavlja se s Holcimom.",
     ],
     missing: [
-      "Prateći listovi za otpad (prema Fondu, nalaze se kod Holcima)",
       "Rješenje za dio zahtjeva koji nije udovoljen",
     ],
     timeline: [
       { date: "2026-10-30", kind: "zahtjev", label: "Zahtjev poslan e-poštom", note: "Na opću adresu Fonda" },
       { date: "2026-11-29", kind: "pozurnica", label: "Požurnica", note: "Do tada nije zaprimljen odgovor ni obavijest o produljenju roka" },
       { date: "2026-12-01", kind: "odgovor", label: "Odgovor i dokumenti", note: "Službenik za informiranje" },
-      { date: "2026-12-01", kind: "dopuna", label: "Zatražena dopuna odgovora", note: "Poslano isti dan kad je stigao odgovor. Rješenje za neudovoljeni dio zahtjeva nije dostavljeno." },
+      { date: "2026-12-01", kind: "dopuna", label: "Zatražena dopuna odgovora", note: "Poslano isti dan kad je stigao odgovor." },
+      { date: "2026-12-18", kind: "ustup", label: "Točke 2. i 3. ustupljene Holcimu", note: "Na temelju čl. 21. st. 1. ZPPI-ja; podnositelj je primio kopiju" },
+      { date: "2026-12-21", kind: "odgovor", label: "Odgovor na dopunu", note: "Upućuje na uvid kod voditeljice održivosti u Holcimu" },
     ],
     drive: "https://drive.google.com/drive/folders/1FkUsnT6fCiJxrHtM3xQmbhPZ3yAIJ50y",
   },
@@ -145,6 +156,30 @@ export const bodies: Body[] = [
         label: "Žalba Povjereniku za informiranje",
         note: "Zbog šutnje uprave. Rok za odluku Povjerenika: 60 dana od predaje uredne žalbe, do oko 5. 2. 2027.",
       },
+    ],
+    drive: "https://drive.google.com/drive/folders/1fqfDTGWC_6f0jRMb6Eb3CA3uWJD_4_Uk",
+  },
+  {
+    id: "holcim",
+    name: "Holcim (Hrvatska) d.o.o.",
+    short: "Holcim",
+    company: true,
+    status: "ceka",
+    statusText:
+      "Fond za zaštitu okoliša ustupio je Holcimu dio našeg zahtjeva (točke 2. i 3.) i uputio nas na uvid kod voditeljice održivosti. Uvid još nije obavljen.",
+    subject:
+      "Dio zahtjeva upućenog Fondu za zaštitu okoliša (točke 2. i 3.) o preuzimanju i oporabi otpada s lokacije bivšeg PPK Velebit u Gospiću.",
+    asked: [
+      "Prateći listovi za otpad i drugi dokumenti o sljedivosti otpada, koje je Fond naveo kao dokumentaciju u nadležnosti Holcima",
+    ],
+    outcome: [
+      "Holcim (Hrvatska) d.o.o. je trgovačko društvo, a ne tijelo javne vlasti; ovaj dio zahtjeva ustupio mu je Fond za zaštitu okoliša i energetsku učinkovitost 18. prosinca 2026.",
+      "Fond nas je 21. prosinca 2026. uputio da se za uvid u dokumentaciju obratimo gospođi Juliji Škoro, voditeljici održivosti u Holcimu. Holcim do sada nije dostavio dokumente.",
+    ],
+    missing: ["Prateći listovi za otpad i dokumenti o sljedivosti otpada iz Gospića"],
+    timeline: [
+      { date: "2026-12-18", kind: "ustup", label: "Fond ustupio točke 2. i 3. zahtjeva", note: "Upućeno voditeljici održivosti" },
+      { date: "2026-12-21", kind: "ustup", label: "Fond uputio na uvid kod Holcima", note: "Holcim je u kopiji poruke" },
     ],
     drive: "https://drive.google.com/drive/folders/1fqfDTGWC_6f0jRMb6Eb3CA3uWJD_4_Uk",
   },

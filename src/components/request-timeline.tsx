@@ -14,6 +14,7 @@ const kindLabel: Record<TimelineEvent["kind"], string> = {
   odgovor: "Odgovor",
   dopuna: "Dopuna",
   zalba: "Žalba",
+  ustup: "Ustupanje",
 };
 
 /**

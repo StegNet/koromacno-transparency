@@ -4,6 +4,7 @@ import {
   CookieIcon,
   FactoryIcon,
   FilesIcon,
+  ForwardIcon,
   GaugeIcon,
   GavelIcon,
   HouseIcon,
@@ -21,7 +22,7 @@ import {
   SignatureIcon,
 } from "lucide-react";
 
-import type { TimelineEvent } from "@/content/bodies";
+import type { Body, TimelineEvent } from "@/content/bodies";
 import type { Category } from "@/content/documents";
 
 /** One icon per page, used in navigation and as the page's title mark. */
@@ -37,12 +38,18 @@ export const pageIcon: Record<string, LucideIcon> = {
   "/ispravci": PencilLineIcon,
 };
 
+/** A columned building for public authorities, a factory for a company. */
+export function bodyIcon(body: Pick<Body, "company">): LucideIcon {
+  return body.company ? FactoryIcon : LandmarkIcon;
+}
+
 export const eventIcon: Record<TimelineEvent["kind"], LucideIcon> = {
   zahtjev: SendIcon,
   pozurnica: BellRingIcon,
   odgovor: InboxIcon,
   dopuna: MailPlusIcon,
   zalba: GavelIcon,
+  ustup: ForwardIcon,
 };
 
 export const categoryIcon: Record<Category, LucideIcon> = {

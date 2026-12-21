@@ -15,6 +15,7 @@ const tone: Record<Status, { color: string; bg: string }> = {
   "ceka-dopunu": { color: "#7f5300", bg: "#f6ecd8" },
   ceka: { color: "#973a2b", bg: "#f6e3df" },
   "nije-odgovorilo": { color: "#973a2b", bg: "#f6e3df" },
+  ustupljeno: { color: "#3d4a46", bg: "#e3e8e6" },
 };
 
 export default async function Image({ params }: { params: Promise<{ body: string }> }) {
